@@ -12,14 +12,14 @@
   },
   {
     "id": "exp-unrwa",
-    "company": "UNRWA",
-    "role": "Microsoft Power Platform Intern",
+    "company": "UNRWA (DITID)",
+    "role": "Engineering Intern – Microsoft Power Platform",
     "location": "Gaza, Palestine",
     "period": "Mar 2025 - May 2025",
     "achievements": [
-      "Worked on automating workflows and creating data-driven applications using Power Apps and Power Automate.",
-      "Collaborated with a technical team to design low-code solutions for internal operations.",
-      "Assisted in integrating Microsoft services to improve data accessibility and reporting."
+      "Enterprise Solution Ownership: Spearheaded the end-to-end development of an automated Applicant Tracking System (ATS) under minimal supervision during wartime emergency operations in Gaza.",
+      "Cross-Cloud & AI Integration: Architected event-driven Power Automate workflows and Power Apps recruitment portals, integrating Microsoft Power Platform with a self-hosted AI model on AWS to evaluate and score candidates automatically against job descriptions.",
+      "Technical Presentation & Process Automation: Resolved complex cross-platform integration hurdles between Power Platform and AWS, presenting the finalized system to senior DITID leadership and eliminating manual initial candidate screening."
     ]
   }
 ]

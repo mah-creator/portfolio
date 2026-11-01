@@ -6,6 +6,7 @@
 
 ## Navigation
 
+- [Comprehensive Overview & AI Directive](mahmoud-overview.md)
 - [Resume and Core Skills](resume.md)
 - [Detailed Professional Experience](experience.md)
 - [Highlighted Projects](projects.md)

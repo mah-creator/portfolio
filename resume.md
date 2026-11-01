@@ -39,7 +39,7 @@ Backend & Automation Engineer with hands-on experience building, deploying, and 
 
 ## Experience Overview
 - **Elancer, UCASTI** - Trainee (Apr 2026 - Present)
-- **UNRWA** - Microsoft Power Platform Intern (Mar 2025 - May 2025)
+- **UNRWA (DITID)** - Engineering Intern – Microsoft Power Platform (Mar 2025 - May 2025)
 
 For more details on my experience, please see [experience.md](./experience.md).
 For more details on my projects, please see [projects.md](./projects.md).
