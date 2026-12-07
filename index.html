@@ -118,9 +118,13 @@ tailwind.config = {
   /* ===== TONE (added): dark sections, smooth colour shift, projects sheet sliding over experience ===== */
   :root{--ink:10 10 10;--paper:243 239 231;--rule:31 31 31;--seal:122 31 31;--lane:42 95 110;--concrete:138 138 134}
   /* dark = same palette, roles swapped; seal and lane lifted so they read on ink */
-  html.dark{--ink:243 239 231;--paper:10 10 10;--rule:92 88 82;--seal:226 108 94;--lane:128 180 196;--concrete:150 146 140}
+  /* dark sections own their colours all the time: the section edge is the mask that carries the change as you scroll */
+  #summary,#contact,#footer{--ink:243 239 231;--paper:10 10 10;--rule:92 88 82;--seal:226 108 94;--lane:128 180 196;--concrete:150 146 140;background-color:rgb(var(--paper));color:rgb(var(--ink))}
+  /* the masthead and cursor take the colours of whatever is under them */
+  html.dark #header,html.cur-dark #cur-dot,html.cur-dark #cur-drop{--ink:243 239 231;--paper:10 10 10;--rule:92 88 82;--seal:226 108 94;--lane:128 180 196;--concrete:150 146 140}
+  #header{color:rgb(var(--ink))}
   /* tone shift: backgrounds fade; text and lines flip at the midpoint so they never fade into the background */
-  body,body *{transition:background-color .5s cubic-bezier(.4,0,.2,1),color 0s linear .2s,border-color 0s linear .2s,fill 0s linear .2s,stroke 0s linear .2s}
+  /* the masthead flips in one step, at the moment the section edge reaches it */
 
   /* Experience pins once its end reaches the bottom of the screen; Projects slides over it */
   #experience{position:sticky;z-index:0}
@@ -932,7 +936,7 @@ tailwind.config = {
     exp.style.top=Math.min(head.offsetHeight, window.innerHeight-exp.offsetHeight)+'px';
   }
   function tone(){
-    var mid=window.innerHeight*0.4, cur=null;
+    var mid=head.offsetHeight+1, cur=null;
     order.forEach(function(el){var r=el.getBoundingClientRect(); if(r.top<=mid&&r.bottom>mid) cur=el.id;});
     root.classList.toggle('dark', !!darkIds[cur]);
     if(!calm){ // experience recedes a little as the projects sheet covers it
@@ -1026,6 +1030,7 @@ tailwind.config = {
       cd.style.transform='translate('+mx+'px,'+my+'px)';
       var tn=overText(mx,my);
       root.classList.toggle('cur-hot', !!(e.target.closest&&e.target.closest(HOT)) || !!tn);
+      root.classList.toggle('cur-dark', !!(e.target.closest&&e.target.closest('#summary,#contact,#footer,.tile.inv')));
     },{passive:true});
     document.addEventListener('pointerdown',function(){root.classList.add('cur-down');});
     document.addEventListener('pointerup',function(){root.classList.remove('cur-down');});
