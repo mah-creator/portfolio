@@ -10,8 +10,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mahmoud Tahrawi | Backend &amp; Automation Engineer</title>
-<meta name="description" content="Portfolio of Mahmoud Tahrawi, a Backend &amp; Automation Engineer specializing in ASP.NET Core, Laravel, and business workflow automation.">
 <link rel="icon" type="image/jpeg" href="/icon.jpeg">
+<meta name="description" content="Backend and automation engineer in Gaza. I build production web apps with ASP.NET Core and Laravel, and automate the work teams still do by hand.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mahmoud-tahrawi.dev/">
+<meta property="og:title" content="Mahmoud Tahrawi – Backend &amp; Automation Engineer">
+<meta property="og:description" content="I build production web apps with ASP.NET Core and Laravel, and automate the work teams still do by hand.">
+<meta property="og:image" content="https://mahmoud-tahrawi.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mahmoud Tahrawi, Backend and Automation Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mahmoud-tahrawi.dev/og.png">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -127,8 +137,6 @@ tailwind.config = {
   /* the masthead flips in one step, at the moment the section edge reaches it */
 
   /* Experience pins once its end reaches the bottom of the screen; Projects slides over it */
-  #experience{position:sticky;z-index:0}
-  #experience>div{transform-origin:50% 100%;will-change:transform}
   #projects{
     --ink:10 10 10;--paper:243 239 231;--rule:31 31 31;--seal:122 31 31;--lane:42 95 110;--concrete:138 138 134;
     position:relative;z-index:1;color:rgb(var(--ink));background:#E8E2D6;
@@ -271,6 +279,36 @@ tailwind.config = {
   /* Book a call on dark sections: deep seal fill, paper text, bright seal underline */
   html.dark #masthead-book{background-color:#7A1F1F;border-color:#7A1F1F;border-bottom-color:rgb(226 108 94);color:#F3EFE7}
   html.dark #masthead-book:hover{background-color:#922827;border-color:#922827;border-bottom-color:rgb(226 108 94)}
+
+  /* ===== V2 (added): hero proof, flagship projects, compact list, new order ===== */
+  #flagships{display:grid;gap:22px;margin-top:48px}
+  @media (min-width:1024px){#flagships{margin-top:72px}}
+  .tile.flag{border-radius:10px}
+  .flag .plate.shot{padding:0;min-height:0;display:block;background:#DFDFDF;border-bottom:1px solid rgb(var(--rule)/.15)}
+  .flag .plate.shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+  .flag .tbody{padding:26px 24px 28px}
+  .flag .ttl{margin-top:14px;font-size:clamp(32px,3.6vw,52px);line-height:1}
+  .flag .fact{margin-top:18px;max-width:44ch;padding-inline-start:14px;border-inline-start:2px solid rgb(var(--seal));font-size:16.5px;line-height:1.55}
+  @media (min-width:1024px){
+    .tile.flag{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+    .flag .plate.shot{border-bottom:0;border-inline-end:1px solid rgb(var(--rule)/.15);display:flex;align-items:center}
+    .flag:nth-child(even) .plate.shot{order:2;border-inline-end:0;border-inline-start:1px solid rgb(var(--rule)/.15)}
+    .flag .tbody{padding:40px 44px}
+  }
+  .flag:hover .plate.shot img{transform:scale(1.025)}
+  .flag .plate.shot img{transition:transform .9s cubic-bezier(.2,.7,0,1)}
+  /* the rest of the work as a compact list: no drawings, all one size */
+  #projects-grid .plate{display:none}
+  #projects-grid .tile{grid-column:auto!important;flex-direction:column!important}
+  #projects-grid .ttl{font-size:26px!important;max-width:none!important}
+  #projects-grid .tbody{padding:22px 24px 24px!important}
+  #case-body .plate.shot{padding:0;background:#DFDFDF}
+  #case-body .plate.shot img{display:block;width:100%;height:auto}
+  /* new order: the hero pins and Projects slides over it; later sections are opaque */
+  #index{position:sticky;z-index:0}
+  #index>div{transform-origin:50% 100%;will-change:transform}
+  #experience,#skills{position:relative;z-index:1;background-color:rgb(var(--paper))}
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto!important}
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -289,11 +327,10 @@ tailwind.config = {
     </a>
     <nav id="desktop-nav" class="hidden items-center gap-5 whitespace-nowrap xl:gap-7 font-mono text-[11.5px] uppercase tracking-[0.12em] ar-up lg:flex" aria-label="Sections">
       <a href="#index" class="navl u" data-t="index"><span class="hidden text-seal min-[1400px]:inline">01</span> <span>Index</span></a>
-      <a href="#summary" class="navl u" data-t="summary"><span class="hidden text-seal min-[1400px]:inline">02</span> <span>Summary</span></a>
-      <a href="#skills" class="navl u" data-t="skills"><span class="hidden text-seal min-[1400px]:inline">03</span> <span>Skills</span></a>
-      <a href="#experience" class="navl u" data-t="experience"><span class="hidden text-seal min-[1400px]:inline">04</span> <span>Experience</span></a>
-      <a href="#projects" class="navl u" data-t="projects"><span class="hidden text-seal min-[1400px]:inline">05</span> <span>Projects</span></a>
-      <a href="#contact" class="navl u" data-t="contact"><span class="hidden text-seal min-[1400px]:inline">06</span> <span>Contact</span></a>
+      <a href="#projects" class="navl u" data-t="projects"><span class="hidden text-seal min-[1400px]:inline">02</span> <span>Projects</span></a>
+      <a href="#experience" class="navl u" data-t="experience"><span class="hidden text-seal min-[1400px]:inline">03</span> <span>Experience</span></a>
+      <a href="#skills" class="navl u" data-t="skills"><span class="hidden text-seal min-[1400px]:inline">04</span> <span>Skills</span></a>
+      <a href="#contact" class="navl u" data-t="contact"><span class="hidden text-seal min-[1400px]:inline">05</span> <span>Contact</span></a>
     </nav>
     <div class="flex items-center gap-2 sm:gap-3">
       <a href="#contact" id="masthead-contact" class="hidden h-9 shrink-0 items-center whitespace-nowrap border border-ink px-3 font-mono text-[11.5px] uppercase tracking-[0.12em] transition-colors hover:bg-ink hover:text-paper md:inline-flex lg:hidden xl:inline-flex">Contact</a>
@@ -311,11 +348,10 @@ tailwind.config = {
   <nav id="mobile-nav" class="hidden border-t border-rule lg:hidden" aria-label="Sections">
     <ul class="mx-auto grid w-full max-w-[1440px] grid-cols-1 px-5 font-mono text-[13px] uppercase tracking-[0.12em] ar-up sm:grid-cols-2 sm:px-8 md:px-10">
       <li class="border-b border-rule/20"><a class="flex gap-3 py-3.5" href="#index"><span class="text-seal">01</span><span>Index</span></a></li>
-      <li class="border-b border-rule/20"><a class="flex gap-3 py-3.5" href="#summary"><span class="text-seal">02</span><span>Summary</span></a></li>
-      <li class="border-b border-rule/20"><a class="flex gap-3 py-3.5" href="#skills"><span class="text-seal">03</span><span>Skills</span></a></li>
-      <li class="border-b border-rule/20"><a class="flex gap-3 py-3.5" href="#experience"><span class="text-seal">04</span><span>Experience</span></a></li>
-      <li class="border-b border-rule/20"><a class="flex gap-3 py-3.5" href="#projects"><span class="text-seal">05</span><span>Projects</span></a></li>
-      <li class="border-b border-rule/20"><a class="flex gap-3 py-3.5" href="#contact"><span class="text-seal">06</span><span>Contact</span></a></li>
+      <li class="border-b border-rule/20"><a class="flex gap-3 py-3.5" href="#projects"><span class="text-seal">02</span><span>Projects</span></a></li>
+      <li class="border-b border-rule/20"><a class="flex gap-3 py-3.5" href="#experience"><span class="text-seal">03</span><span>Experience</span></a></li>
+      <li class="border-b border-rule/20"><a class="flex gap-3 py-3.5" href="#skills"><span class="text-seal">04</span><span>Skills</span></a></li>
+      <li class="border-b border-rule/20"><a class="flex gap-3 py-3.5" href="#contact"><span class="text-seal">05</span><span>Contact</span></a></li>
     </ul>
   </nav>
 </header>
@@ -323,7 +359,7 @@ tailwind.config = {
 <main id="main">
 
 <!-- 01 — HERO / INDEX -->
-<section id="index" data-sec class="relative lg:h-[820px]">
+<section id="index" data-sec class="relative">
   <div class="mx-auto flex h-full w-full max-w-[1440px] flex-col px-5 sm:px-8 md:px-10 lg:px-16">
     <div id="hero-secbar" class="flex items-center justify-between py-5">
       <div class="secnum flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.14em] ar-up">
@@ -331,13 +367,13 @@ tailwind.config = {
         <span class="relative ms-3 hidden h-px w-16 bg-ink/25 sm:block" aria-hidden="true"><span class="scrub-m absolute -top-[3px] h-[7px] w-px bg-seal" style="inset-inline-start:0%"></span></span>
         <span class="scrub-v hidden tabular-nums text-ink/60 sm:inline" aria-hidden="true">0.00</span>
       </div>
-      <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink/60">01 / 06</span>
+      <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink/60">01 / 05</span>
     </div>
 
     <div id="hero-top" class="grid grid-cols-12 gap-x-6 pt-6 lg:pt-8">
-      <h1 id="hero-name" class="col-span-12 font-display text-[clamp(64px,14vw,204px)] font-light leading-[0.86] tracking-[-0.035em] ar-lh lg:col-span-10">Mahmoud<br><em class="font-light italic">Tahrawi</em><span class="text-seal">.</span></h1>
+      <h1 id="hero-name" class="col-span-12 font-display lg:mt-6 text-[clamp(52px,7.6vw,120px)] font-light leading-[0.92] tracking-[-0.035em] lg:col-span-10">Mahmoud <em class="font-light italic">Tahrawi</em><span class="text-seal">.</span></h1>
 
-      <figure id="portrait" class="col-span-7 mt-10 sm:col-span-5 md:col-span-4 lg:col-span-2 lg:col-start-11 lg:mt-3">
+      <figure id="portrait" class="col-span-5 mt-8 sm:col-span-4 md:col-span-3 lg:col-span-2 lg:col-start-11 lg:mt-3">
         <div class="relative aspect-square w-full overflow-hidden rounded-[2px] border border-rule bg-concrete/20">
           <img class="portrait-img absolute inset-0 h-full w-full object-cover" src="data:image/jpeg;base64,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" alt="Portrait of Mahmoud Tahrawi">
           <span class="absolute start-2 top-2 bg-paper/80 px-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink/70">Fig. 01</span>
@@ -345,27 +381,27 @@ tailwind.config = {
           
           
         </div>
-        <figcaption class="mt-3 border-t border-rule pt-2 text-[11px] leading-5">Mahmoud Tahrawi, Gaza</figcaption>
+        <figcaption class="mt-3 border-t border-rule pt-2 text-[11px] leading-5">Gaza, Palestine. Black belt in Taekwondo, and a swimmer.</figcaption>
       </figure>
     </div>
 
     <div id="hero-meta" class="mt-10 grid grid-cols-12 gap-x-6 gap-y-10 pb-12 lg:mt-12 lg:pb-0">
       <div class="col-span-12 lg:col-span-7">
         <p class="font-mono text-[12px] uppercase tracking-[0.18em] ar-up sm:text-[13px]">Backend · Automation · Gaza, Palestine</p>
-        <p class="mt-5 text-[18px] sm:text-[22px]">Engineering reliable web applications, scalable MVC architectures, and automated business workflows.</p>
-        <div id="hero-actions" class="mt-8 flex flex-wrap gap-3">
-          <a href="https://mahmoud-tahrawi.dev/resume.pdf" target="_blank" rel="noopener noreferrer" id="btn-resume" class="inline-flex h-12 items-center gap-3 rounded-[2px] border-b-[3px] border-seal bg-ink px-6 text-[14.5px] font-medium text-paper transition-colors hover:bg-rule">
-            <span>Download Resume</span><span class="font-mono" aria-hidden="true">↓</span>
+        <p id="hero-value" class="mt-5 max-w-[30ch] font-display text-[26px] leading-[1.18] tracking-[-0.015em] sm:text-[34px] lg:text-[40px]">I build production web apps with ASP.NET Core and Laravel, and automate the work teams still do by hand.</p>
+        <div id="hero-actions" class="mt-9 flex flex-wrap gap-3">
+          <a href="https://cal.com/mahmoud-tahrawi" target="_blank" rel="noopener noreferrer" id="btn-contact" class="inline-flex h-12 items-center gap-3 rounded-[2px] border-b-[3px] border-seal bg-ink px-6 text-[14.5px] font-medium text-paper transition-colors hover:bg-rule">
+            <span>Book a call</span><span class="font-mono" aria-hidden="true">→</span>
           </a>
-          <a href="#contact" id="btn-contact" class="inline-flex h-12 items-center gap-3 rounded-[2px] border border-ink px-6 text-[14.5px] font-medium transition-colors hover:bg-ink hover:text-paper">
-            <span>Contact</span><span class="font-mono" aria-hidden="true">→</span>
+          <a href="https://mahmoud-tahrawi.dev/resume.pdf" target="_blank" rel="noopener noreferrer" id="btn-resume" class="inline-flex h-12 items-center gap-3 rounded-[2px] border border-ink px-6 text-[14.5px] font-medium transition-colors hover:bg-ink hover:text-paper">
+            <span>Download resume</span><span class="font-mono" aria-hidden="true">↓</span>
           </a>
         </div>
       </div>
-      <dl id="hero-spec" class="col-span-12 self-end font-mono text-[12px] sm:col-span-9 md:col-span-7 lg:col-span-4 lg:col-start-9">
-        <div class="grid grid-cols-[104px_1fr] gap-4 border-t border-rule py-2.5"><dt class="uppercase tracking-[0.12em] text-ink/60 ar-up">Role</dt><dd>Backend &amp; Automation Engineer</dd></div>
-        <div class="grid grid-cols-[104px_1fr] gap-4 border-t border-rule py-2.5"><dt class="uppercase tracking-[0.12em] text-ink/60 ar-up">Base</dt><dd>Gaza, Palestine</dd></div>
-                <div class="grid grid-cols-[104px_1fr] gap-4 border-y border-rule py-2.5"><dt class="uppercase tracking-[0.12em] text-ink/60 ar-up">Practice</dt><dd>Taekwondo — Black Belt · Swimming</dd></div>
+      <dl id="hero-spec" class="col-span-12 self-end lg:col-span-5 lg:col-start-8">
+        <div class="grid grid-cols-[96px_1fr] gap-4 border-t border-rule py-3.5"><dt class="pt-[3px] font-mono text-[11px] uppercase tracking-[0.12em] text-lane">UNRWA</dt><dd class="text-[15px] leading-[1.5]">Built the automated applicant screening that replaced manual first-round review.</dd></div>
+        <div class="grid grid-cols-[96px_1fr] gap-4 border-t border-rule py-3.5"><dt class="pt-[3px] font-mono text-[11px] uppercase tracking-[0.12em] text-lane">Audit</dt><dd class="text-[15px] leading-[1.5]">Paid audit of an Express error-handling package: 10 findings, including a critical bug (#116).</dd></div>
+        <div class="grid grid-cols-[96px_1fr] gap-4 border-y border-rule py-3.5"><dt class="pt-[3px] font-mono text-[11px] uppercase tracking-[0.12em] text-lane">Now</dt><dd class="text-[15px] leading-[1.5]">Leading a 10-person team building a network-security platform at CyberShieldAI.</dd></div>
       </dl>
     </div>
 
@@ -380,106 +416,250 @@ tailwind.config = {
   </div>
 </section>
 
-<!-- 02 — SUMMARY -->
-<section id="summary" data-sec class="relative">
-  <div class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16">
-    <div class="hl h-px bg-rule"></div>
-    <div class="grid grid-cols-12 gap-x-6 pb-20 pt-5 lg:pb-40">
-      <div class="col-span-12 lg:col-span-4">
-        <div class="secnum flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.14em] ar-up">
-          <span class="text-seal">02</span><span class="text-ink/40">—</span><span>Summary</span>
-          <span class="relative ms-3 hidden h-px w-16 bg-ink/25 sm:block" aria-hidden="true"><span class="scrub-m absolute -top-[3px] h-[7px] w-px bg-seal" style="inset-inline-start:0%"></span></span>
-          <span class="scrub-v hidden tabular-nums text-ink/60 sm:inline" aria-hidden="true">0.00</span>
-        </div>
-        <h2 class="mt-14 font-display text-[48px] font-light leading-none tracking-[-0.03em] lg:mt-20 lg:text-[72px]">Summary</h2>
-      </div>
-      <div class="col-span-12 mt-12 lg:col-span-8 lg:mt-20">
-        <blockquote id="summary-quote" class="max-w-[60ch] border-s border-rule ps-6 md:ps-10">
-          <span class="block h-[56px] font-display text-[120px] leading-[0.9] text-seal" aria-hidden="true">“</span>
-          <p class="mt-4 text-[22px] leading-[1.45] lg:text-[30px]">I build and maintain production web applications with ASP.NET Core and Laravel, and automate business workflows with n8n and Microsoft Power Platform, on a computer engineering foundation with hands-on networking experience.</p>
-          <footer class="mt-10 flex items-center gap-4 font-mono text-[12px] uppercase tracking-[0.14em] text-ink/65 ar-up">
-            <span class="block h-px w-10 bg-rule" aria-hidden="true"></span><span>Mahmoud Tahrawi · Gaza</span>
-          </footer>
-        </blockquote>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 03 — SKILLS -->
-<section id="skills" data-sec class="relative">
+<!-- 02 — PROJECTS -->
+<section id="projects" data-sec class="relative">
   <div class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16">
     <div class="hl h-px bg-rule"></div>
     <div class="flex items-center justify-between py-5">
       <div class="secnum flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.14em] ar-up">
-        <span class="text-seal">03</span><span class="text-ink/40">—</span><span>Skills</span>
+        <span class="text-seal">02</span><span class="text-ink/40">—</span><span>Projects</span>
         <span class="relative ms-3 hidden h-px w-16 bg-ink/25 sm:block" aria-hidden="true"><span class="scrub-m absolute -top-[3px] h-[7px] w-px bg-seal" style="inset-inline-start:0%"></span></span>
         <span class="scrub-v hidden tabular-nums text-ink/60 sm:inline" aria-hidden="true">0.00</span>
       </div>
-      <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink/60">03 / 06</span>
+      <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink/60">02 / 05</span>
     </div>
-    <div class="grid grid-cols-12 gap-x-6 pb-20 pt-10 lg:pb-40 lg:pt-14">
-      <h2 class="col-span-12 font-display text-[48px] font-light leading-none tracking-[-0.03em] lg:col-span-4 lg:text-[72px]">Skills</h2>
-      <div class="col-span-12 mt-8 flex items-end font-mono text-[11px] uppercase tracking-[0.14em] text-ink/60 ar-up lg:col-span-8 lg:mt-0 lg:justify-end">
-        <span class="text-lane">Domain → Stack</span>
+    <div class="pb-20 pt-10 lg:pb-40 lg:pt-14">
+      <h2 class="font-display text-[48px] font-light leading-none tracking-[-0.03em] lg:text-[72px]">Projects</h2>
+
+      <div id="flagships">
+        <article id="project-1" class="pcard tile flag" data-cat="backend ai">
+          <span class="spot" aria-hidden="true"></span>
+          <figure class="plate shot"><img src="work/taskmind-1600.webp" srcset="work/taskmind-800.webp 800w, work/taskmind-1600.webp 1600w" sizes="(min-width:1024px) 58vw, 100vw" width="1600" height="900" loading="lazy" alt="TaskMind on desktop, laptop, tablet and phone, showing the AI-proposed sprint plan and the burndown chart"></figure>
+          <div class="tbody">
+            <div class="tmeta"><span></span><span class="badge">Open source</span></div>
+            <h3 class="ttl font-display"><span class="u">TaskMind</span></h3>
+            <p class="fact">Describe a feature to the AI agent and it drafts the sprints, tasks and estimates. Its output is checked against JSON schemas before anything is saved.</p>
+            <div class="tstack font-mono"><span class="text-lane">Stack</span>Laravel 13, PHP 8.4, laravel/ai SDK, Alpine.js, Tailwind CSS v4, Chart.js</div>
+            <p class="tdesc">AI-powered Agile productivity tool and collaborative task management planner.</p>
+            <button type="button" class="read u font-mono" data-case="1" aria-haspopup="dialog"><span>Read the case study</span></button>
+          </div>
+          <div class="case" hidden>
+            <h2 class="font-display ctitle">TaskMind</h2>
+            <dl class="cdl">
+              <div><dt>Problem</dt><dd>Turning a feature idea into sprints, tasks and estimates by hand is slow, and burndown charts built on whole tasks move in jumps.</dd></div>
+              <div><dt>What I built</dt><dd>TaskMind is a high-performance productivity tool bridging traditional Agile workflows (Sprints, Story Points, checklists) with agentic AI planning. Users converse with a database-backed AI agent that generates a structured Agile roadmap (JSON schema), which can then be committed directly to the database in a single transaction. The platform calculates fractional story points based on subtask completion to render precise, staircase-free burndown charts using Chart.js.</dd></div>
+              <div><dt>Key work</dt><dd><ul><li>Structured AI output validation using laravel/ai JsonSchema contracts</li><li>Fractional story point burndown charts with Alpine.js &amp; Chart.js integration</li><li>Headless authentication with WebAuthn (Passkeys) and 2FA via Laravel Fortify</li></ul></dd></div>
+              <div><dt>Stack</dt><dd>Laravel 13, PHP 8.4, laravel/ai SDK, Alpine.js, Tailwind CSS v4, Chart.js</dd></div>
+              
+            </dl>
+            <p class="clinks font-mono"><a class="u" href="https://github.com/mah-creator/smart-task" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
+          </div>
+        </article>
+        <article id="project-5" class="pcard tile flag" data-cat="ai backend">
+          <span class="spot" aria-hidden="true"></span>
+          <figure class="plate shot"><img src="work/writeai-1600.webp" srcset="work/writeai-800.webp 800w, work/writeai-1600.webp 1600w" sizes="(min-width:1024px) 58vw, 100vw" width="1600" height="900" loading="lazy" alt="WriteAI on desktop, laptop, tablet and phone, showing the AI editor beside the live preview"></figure>
+          <div class="tbody">
+            <div class="tmeta"><span></span><span class="badge">Open source</span></div>
+            <h3 class="ttl font-display"><span class="u">WriteAI Co-Pilot (DevLog)</span></h3>
+            <p class="fact">AI edits stream straight into the draft through a parser that copes with broken XML chunks, and search finds posts by meaning, not keywords.</p>
+            <div class="tstack font-mono"><span class="text-lane">Stack</span>Laravel v13.7, PHP 8.4, laravel/ai SDK, Tailwind CSS v4, Pusher, Alpine.js</div>
+            <p class="tdesc">Blogging platform with streaming AI editor integration and semantic search.</p>
+            <button type="button" class="read u font-mono" data-case="5" aria-haspopup="dialog"><span>Read the case study</span></button>
+          </div>
+          <div class="case" hidden>
+            <h2 class="font-display ctitle">WriteAI Co-Pilot (DevLog)</h2>
+            <dl class="cdl">
+              <div><dt>Problem</dt><dd>Writers need more than a plain editor: an assistant that edits the draft directly, writes SEO metadata, and search that finds posts by meaning.</dd></div>
+              <div><dt>What I built</dt><dd>WriteAI (DevLog) is a blogging and publishing engine enhanced with agentic AI writing capabilities. Features a stateful AI co-pilot streaming XML-like tags (&lt;title&gt;, &lt;write&gt;, &lt;rewrite&gt;, &lt;replace&gt;) into the Markdown editor via a JS fetch delta-parser. Implements automatic SEO metadata extraction, cross-driver hybrid vector search with relational SQL fallback, and multi-tenant Eloquent scopes for writers.</dd></div>
+              <div><dt>Key work</dt><dd><ul><li>Delta-aware streaming parser supporting malformed XML chunks in the editor</li><li>Dynamic database-independent vector search wrapper (MySQL/PostgreSQL)</li><li>Contextual multi-tenant global scopes protecting queued console workers</li></ul></dd></div>
+              <div><dt>Stack</dt><dd>Laravel v13.7, PHP 8.4, laravel/ai SDK, Tailwind CSS v4, Pusher, Alpine.js</dd></div>
+              
+            </dl>
+            <p class="clinks font-mono"><a class="u" href="https://github.com/mah-creator/elancer-write-ai-project" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
+          </div>
+        </article>
+        <article id="project-2" class="pcard tile flag" data-cat="backend">
+          <span class="spot" aria-hidden="true"></span>
+          <figure class="plate shot"><img src="work/clientportal-1600.webp" srcset="work/clientportal-800.webp 800w, work/clientportal-1600.webp 1600w" sizes="(min-width:1024px) 58vw, 100vw" width="1600" height="900" loading="lazy" alt="ClientPortal on desktop, tablet and phone, showing project files, progress and the client dashboard"></figure>
+          <div class="tbody">
+            <div class="tmeta"><span></span><span class="badge">Open source</span></div>
+            <h3 class="ttl font-display"><span class="u">ClientPortal Workspace</span></h3>
+            <p class="fact">Clients and freelancers see updates live over SignalR, with role-based access and a secure, GUID-hashed file upload pipeline.</p>
+            <div class="tstack font-mono"><span class="text-lane">Stack</span>React, TypeScript, .NET 9.0, SignalR, SQLite, Tailwind CSS, shadcn/ui</div>
+            <p class="tdesc">Secure role-based workspace bridging freelancers and clients with real-time sync.</p>
+            <button type="button" class="read u font-mono" data-case="2" aria-haspopup="dialog"><span>Read the case study</span></button>
+          </div>
+          <div class="case" hidden>
+            <h2 class="font-display ctitle">ClientPortal Workspace</h2>
+            <dl class="cdl">
+              <div><dt>Problem</dt><dd>Freelancers juggle messaging apps, email threads and file links to keep clients updated, so deadlines slip, files get lost and clients can&#x27;t see progress.</dd></div>
+              <div><dt>What I built</dt><dd>ClientPortal is a decoupled single-page workspace for freelancers and clients to streamline project execution, task management, and asset delivery. Features role-based workspaces for Admins, Freelancers, and Customers. Integrates real-time SignalR notifications for progress tracking and task status shifts, and provides a secure file uploads registry with GUID-based filename obfuscation.</dd></div>
+              <div><dt>Key work</dt><dd><ul><li>Bi-directional real-time communication via ASP.NET SignalR Hubs</li><li>Secure GUID-hashed file upload pipeline and localized storage system</li><li>Role-based React routing checks avoiding flash frames or flickering on reload</li></ul></dd></div>
+              <div><dt>Stack</dt><dd>React, TypeScript, .NET 9.0, SignalR, SQLite, Tailwind CSS, shadcn/ui</dd></div>
+              
+            </dl>
+            <p class="clinks font-mono"><a class="u" href="https://github.com/mah-creator/Client-Portal-Web-App" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
+          </div>
+        </article>
       </div>
-      <ol id="skills-list" class="col-span-12 mt-10 border-b border-rule lg:mt-16">
-        <li id="skill-1" class="srow grid grid-cols-12 items-baseline gap-x-6 border-t border-rule py-6 lg:py-7">
-          <span class="col-span-2 font-mono text-[12px] text-ink/60 md:col-span-1">03.1</span>
-          <h3 class="col-span-10 font-display text-[26px] leading-tight tracking-[-0.02em] md:col-span-5 lg:text-[34px]"><span class="u">Backend Frameworks &amp; Runtimes</span></h3>
-          <p class="col-span-10 col-start-3 mt-3 text-[13px] md:col-span-6 md:col-start-auto md:mt-0"><span class="font-mono text-[12.5px] leading-6 text-ink/80">Laravel (PHP 8.2+ / 12 / 13), ASP.NET Core (.NET 9.0), Node.js (22+), Express 5, C#, TypeScript (strict)</span></p>
-        </li>
-        <li id="skill-2" class="srow grid grid-cols-12 items-baseline gap-x-6 border-t border-rule py-6 lg:py-7">
-          <span class="col-span-2 font-mono text-[12px] text-ink/60 md:col-span-1">03.2</span>
-          <h3 class="col-span-10 font-display text-[26px] leading-tight tracking-[-0.02em] md:col-span-5 lg:text-[34px]"><span class="u">Databases &amp; ORMs</span></h3>
-          <p class="col-span-10 col-start-3 mt-3 text-[13px] md:col-span-6 md:col-start-auto md:mt-0"><span class="font-mono text-[12.5px] leading-6 text-ink/80">PostgreSQL, MySQL, MariaDB, SQLite, Prisma 7, EF Core 9.0, Eloquent ORM</span></p>
-        </li>
-        <li id="skill-3" class="srow grid grid-cols-12 items-baseline gap-x-6 border-t border-rule py-6 lg:py-7">
-          <span class="col-span-2 font-mono text-[12px] text-ink/60 md:col-span-1">03.3</span>
-          <h3 class="col-span-10 font-display text-[26px] leading-tight tracking-[-0.02em] md:col-span-5 lg:text-[34px]"><span class="u">Architecture &amp; Testing</span></h3>
-          <p class="col-span-10 col-start-3 mt-3 text-[13px] md:col-span-6 md:col-start-auto md:mt-0"><span class="font-mono text-[12.5px] leading-6 text-ink/80">Clean Architecture, CQRS, MediatR, RESTful APIs, OOP, multi-tenant scopes, Pest PHP, Vitest, QA auditing</span></p>
-        </li>
-        <li id="skill-4" class="srow grid grid-cols-12 items-baseline gap-x-6 border-t border-rule py-6 lg:py-7">
-          <span class="col-span-2 font-mono text-[12px] text-ink/60 md:col-span-1">03.4</span>
-          <h3 class="col-span-10 font-display text-[26px] leading-tight tracking-[-0.02em] md:col-span-5 lg:text-[34px]"><span class="u">Automation &amp; Low-Code</span></h3>
-          <p class="col-span-10 col-start-3 mt-3 text-[13px] md:col-span-6 md:col-start-auto md:mt-0"><span class="font-mono text-[12.5px] leading-6 text-ink/80">n8n (multi-node state machines), Microsoft Power Platform (Power Apps, Power Automate, Dataverse), WAHA</span></p>
-        </li>
-        <li id="skill-5" class="srow grid grid-cols-12 items-baseline gap-x-6 border-t border-rule py-6 lg:py-7">
-          <span class="col-span-2 font-mono text-[12px] text-ink/60 md:col-span-1">03.5</span>
-          <h3 class="col-span-10 font-display text-[26px] leading-tight tracking-[-0.02em] md:col-span-5 lg:text-[34px]"><span class="u">AI Integration</span></h3>
-          <p class="col-span-10 col-start-3 mt-3 text-[13px] md:col-span-6 md:col-start-auto md:mt-0"><span class="font-mono text-[12.5px] leading-6 text-ink/80">laravel/ai SDK, OpenAI API, LangChain, semantic vector search, structured schema extraction</span></p>
-        </li>
-        <li id="skill-6" class="srow grid grid-cols-12 items-baseline gap-x-6 border-t border-rule py-6 lg:py-7">
-          <span class="col-span-2 font-mono text-[12px] text-ink/60 md:col-span-1">03.6</span>
-          <h3 class="col-span-10 font-display text-[26px] leading-tight tracking-[-0.02em] md:col-span-5 lg:text-[34px]"><span class="u">Real-Time Communication</span></h3>
-          <p class="col-span-10 col-start-3 mt-3 text-[13px] md:col-span-6 md:col-start-auto md:mt-0"><span class="font-mono text-[12.5px] leading-6 text-ink/80">ASP.NET Core SignalR, Pusher</span></p>
-        </li>
-        <li id="skill-7" class="srow grid grid-cols-12 items-baseline gap-x-6 border-t border-rule py-6 lg:py-7">
-          <span class="col-span-2 font-mono text-[12px] text-ink/60 md:col-span-1">03.7</span>
-          <h3 class="col-span-10 font-display text-[26px] leading-tight tracking-[-0.02em] md:col-span-5 lg:text-[34px]"><span class="u">Frontend &amp; Tooling</span></h3>
-          <p class="col-span-10 col-start-3 mt-3 text-[13px] md:col-span-6 md:col-start-auto md:mt-0"><span class="font-mono text-[12.5px] leading-6 text-ink/80">React, TypeScript, Tailwind CSS (v3/v4), Alpine.js, Chart.js, Vite, Swagger / OpenAPI</span></p>
-        </li>
-        <li id="skill-8" class="srow grid grid-cols-12 items-baseline gap-x-6 border-t border-rule py-6 lg:py-7">
-          <span class="col-span-2 font-mono text-[12px] text-ink/60 md:col-span-1">03.8</span>
-          <h3 class="col-span-10 font-display text-[26px] leading-tight tracking-[-0.02em] md:col-span-5 lg:text-[34px]"><span class="u">Infrastructure &amp; DevOps</span></h3>
-          <p class="col-span-10 col-start-3 mt-3 text-[13px] md:col-span-6 md:col-start-auto md:mt-0"><span class="font-mono text-[12.5px] leading-6 text-ink/80">Linux, Windows Server, Hyper-V, VMware Workstation, Cisco/Fortinet L2/L3 networking, Cloudflare R2, Railway, AWS</span></p>
-        </li>
-      </ol>
+      <h3 id="more-projects" class="mt-20 font-display text-[30px] leading-none tracking-[-0.02em] lg:mt-28 lg:text-[40px]">More projects</h3>
+      <div id="project-filters" class="mt-6 flex flex-wrap gap-2 font-mono" role="group" aria-label="Filter projects"><button type="button" class="fbtn" data-f="all" aria-pressed="true"><span>All</span> <sup class="fcount"></sup></button><button type="button" class="fbtn" data-f="backend" aria-pressed="false"><span>Backend</span> <sup class="fcount"></sup></button><button type="button" class="fbtn" data-f="automation" aria-pressed="false"><span>Automation</span> <sup class="fcount"></sup></button><button type="button" class="fbtn" data-f="ai" aria-pressed="false"><span>AI</span> <sup class="fcount"></sup></button><button type="button" class="fbtn" data-f="infra" aria-pressed="false"><span>Infrastructure</span> <sup class="fcount"></sup></button></div>
+      <div id="projects-grid" class="mt-6">
+        <article id="project-3" class="pcard tile s1 md2" data-cat="backend">
+          <span class="spot" aria-hidden="true"></span>
+          <figure class="plate"><span class="figl">Fig. 03</span><div class="v-api" dir="ltr"><div class="ln req">POST /appointments  { }</div><div class="ln ok">400 Bad Request</div><div class="ln body">{ "error": "Validation failed" }</div><span class="caret" aria-hidden="true"></span></div></figure>
+          <div class="tbody">
+            <div class="tmeta"><span></span><span class="badge">Upwork contract</span></div>
+            <h3 class="ttl font-display"><span class="u">Clinic Booking API &amp; Package Audit</span></h3>
+            <div class="tstack font-mono"><span class="text-lane">Stack</span>Node.js 22, Express 5, Prisma 7, PostgreSQL, TypeScript (strict)</div>
+            <p class="tdesc">Express 5 clinic booking backend built for a paid QA audit of an open-source error-handling package.</p>
+            <button type="button" class="read u font-mono" data-case="3" aria-haspopup="dialog"><span>Read the case study</span></button>
+          </div>
+          <div class="case" hidden>
+            <h2 class="font-display ctitle">Clinic Booking API &amp; Package Audit</h2>
+            <dl class="cdl">
+              <div><dt>Problem</dt><dd>The open-source package ds-express-errors needed an independent reliability audit against a realistic Express 5 API.</dd></div>
+              <div><dt>What I built</dt><dd>A full Clinic Booking API in Node.js 22, Express 5.2.1, Prisma 7.9.1 and PostgreSQL, written in strict TypeScript, built to exercise the middleware pipelines and error-recovery paths of ds-express-errors during a formal reliability audit.</dd></div>
+              <div><dt>Key work</dt><dd><ul><li>10 technical findings across package versions 1.9.0 to 1.9.2</li><li>Critical Zod validation data-loss bug reported upstream (#116)</li><li>Express 5 HTML 404 leaks and undocumented NODE_ENV production defaults</li><li>QA audit report, review and test results documents</li></ul></dd></div>
+              <div><dt>Stack</dt><dd>Node.js 22, Express 5, Prisma 7, PostgreSQL, TypeScript (strict)</dd></div>
+              <div class="cres"><dt>Result</dt><dd>10 findings delivered to the package author, including a critical bug filed as issue #116.</dd></div>
+            </dl>
+            <p class="clinks font-mono"><a class="u" href="https://github.com/mah-creator/ds-express-audit-project" target="_blank" rel="noopener noreferrer">Code on GitHub</a><a class="u" href="https://github.com/Dianka05/ds-express-errors/issues/116" target="_blank" rel="noopener noreferrer">Issue #116</a></p>
+          </div>
+        </article>
+        <article id="project-4" class="pcard tile s2 inv" data-cat="automation ai">
+          <span class="spot" aria-hidden="true"></span>
+          <figure class="plate"><span class="figl">Fig. 04</span><div class="v-flow" dir="ltr"><span class="node">WhatsApp message</span><i class="wire" aria-hidden="true"><b></b></i><span class="node">LangChain extractor</span><i class="wire" aria-hidden="true"><b></b></i><span class="node">Order state machine</span><i class="wire" aria-hidden="true"><b></b></i><span class="node">Kitchen group</span></div></figure>
+          <div class="tbody">
+            <div class="tmeta"><span></span><span class="badge">Private build</span></div>
+            <h3 class="ttl font-display"><span class="u">WhatsApp Order Automation Pipeline</span></h3>
+            <div class="tstack font-mono"><span class="text-lane">Stack</span>n8n, LangChain, OpenAI API, WAHA, Railway, State Machine</div>
+            <p class="tdesc">A 30-node n8n pipeline automating restaurant orders via WhatsApp.</p>
+            <button type="button" class="read u font-mono" data-case="4" aria-haspopup="dialog"><span>Read the case study</span></button>
+          </div>
+          <div class="case" hidden>
+            <h2 class="font-display ctitle">WhatsApp Order Automation Pipeline</h2>
+            <dl class="cdl">
+              <div><dt>Problem</dt><dd>Restaurant orders arrived as free-text WhatsApp messages that staff had to read, structure and follow up by hand.</dd></div>
+              <div><dt>What I built</dt><dd>A 30-node n8n pipeline that turns customer WhatsApp messages into tracked orders, using a LangChain Information Extractor to structure free-text requests and an order state machine to follow each order through to delivery. Staff confirm orders and assign drivers through commands restricted to an authorized sender, while the kitchen is notified in a WhatsApp group. Messages are sent through a self-hosted WAHA gateway on Railway.</dd></div>
+              <div><dt>Key work</dt><dd><ul><li>State machine order tracking bridging multi-actor workflows</li><li>LangChain Information Extractor converting free-text to structured orders</li><li>Self-hosted WAHA gateway on Railway for seamless WhatsApp integration</li></ul></dd></div>
+              <div><dt>Stack</dt><dd>n8n, LangChain, OpenAI API, WAHA, Railway, State Machine</dd></div>
+              
+            </dl>
+            <p class="clinks font-mono"></p>
+          </div>
+        </article>
+        <article id="project-6" class="pcard tile s1 md2" data-cat="backend ai">
+          <span class="spot" aria-hidden="true"></span>
+          <figure class="plate"><span class="figl">Fig. 06</span><div class="v-doc" dir="ltr"><div class="sheet"><span class="bar w9"></span><span class="bar w7"></span><span class="bar w8"></span><span class="bar w5"></span><span class="scan" aria-hidden="true"></span></div><div class="chips"><span class="chip-x">resume.pdf</span><span class="chip-x">skills</span><span class="chip-x">suitability</span></div></div></figure>
+          <div class="tbody">
+            <div class="tmeta"><span></span><span class="badge">Open source</span></div>
+            <h3 class="ttl font-display"><span class="u">Shaghal Recruitment Platform</span></h3>
+            <div class="tstack font-mono"><span class="text-lane">Stack</span>Laravel 12, PHP 8.2, MariaDB, OpenAI API, Cloudflare R2, Pest PHP</div>
+            <p class="tdesc">AI-enhanced recruitment platform and job board with dual-portal analytics.</p>
+            <button type="button" class="read u font-mono" data-case="6" aria-haspopup="dialog"><span>Read the case study</span></button>
+          </div>
+          <div class="case" hidden>
+            <h2 class="font-display ctitle">Shaghal Recruitment Platform</h2>
+            <dl class="cdl">
+              <div><dt>Problem</dt><dd>Recruiters filter and score candidates by hand, and recruitment tools are often split across separate systems.</dd></div>
+              <div><dt>What I built</dt><dd>Shaghal is a monorepo job board platform containing a client-facing portal (job-app) and a backoffice dashboard (job-backoffice) sharing a DRY Eloquent data layer packaged as a local Composer library. Features automated resume parsing and matching scores via OpenAI, stateless cloud storage integration using Cloudflare R2, and real-time dashboard analytics like job conversion rates.</dd></div>
+              <div><dt>Key work</dt><dd><ul><li>Shared-package monorepo architecture loaded via local Composer path mapping</li><li>OpenAI Suitability Score analysis and PDF file extraction services</li><li>State-free cloud file pipeline utilizing S3-compatible R2 storage</li></ul></dd></div>
+              <div><dt>Stack</dt><dd>Laravel 12, PHP 8.2, MariaDB, OpenAI API, Cloudflare R2, Pest PHP</dd></div>
+              
+            </dl>
+            <p class="clinks font-mono"><a class="u" href="https://github.com/mah-creator/job-board" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
+          </div>
+        </article>
+        <article id="project-7" class="pcard tile s2" data-cat="backend">
+          <span class="spot" aria-hidden="true"></span>
+          <figure class="plate"><span class="figl">Fig. 07</span><div class="v-api" dir="ltr"><div class="ln req">GET /clinics?lat=31.50&amp;lng=34.47</div><div class="ln ok">200 OK</div><div class="ln body">[ { "clinic": "…", "km": 1.2 } ]</div><span class="caret" aria-hidden="true"></span></div></figure>
+          <div class="tbody">
+            <div class="tmeta"><span></span><span class="badge">Open source</span></div>
+            <h3 class="ttl font-display"><span class="u">HealthcareBookings API</span></h3>
+            <div class="tstack font-mono"><span class="text-lane">Stack</span>C#, .NET 9.0, EF Core 9.0, CQRS, MediatR, FluentValidation, PostgreSQL</div>
+            <p class="tdesc">High-performance medical scheduling and clinic management backend API.</p>
+            <button type="button" class="read u font-mono" data-case="7" aria-haspopup="dialog"><span>Read the case study</span></button>
+          </div>
+          <div class="case" hidden>
+            <h2 class="font-display ctitle">HealthcareBookings API</h2>
+            <dl class="cdl">
+              <div><dt>Problem</dt><dd>Matching patients with doctors across clinics is complex, and rescheduling must never double-book a slot.</dd></div>
+              <div><dt>What I built</dt><dd>HealthcareBookings is a scheduling and clinic discovery API designed around Clean Architecture and CQRS principles. It implements atomic rescheduling with database savepoints (ensuring transactional safety against double-booking) and geolocation clinic search using the Haversine formula. It features stateful JWT token validation with active session revocation (immediate server-side invalidation on logout).</dd></div>
+              <div><dt>Key work</dt><dd><ul><li>Clean Architecture &amp; CQRS pattern orchestrations via MediatR handlers</li><li>Atomic rescheduling transactions using EF Core Database Savepoints</li><li>Stateful JWT logout middleware interceptor validating active tokens in DB</li></ul></dd></div>
+              <div><dt>Stack</dt><dd>C#, .NET 9.0, EF Core 9.0, CQRS, MediatR, FluentValidation, PostgreSQL</dd></div>
+              
+            </dl>
+            <p class="clinks font-mono"><a class="u" href="https://github.com/mah-creator/HealthcareBookings" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
+          </div>
+        </article>
+        <article id="project-8" class="pcard tile s2 inv" data-cat="automation ai">
+          <span class="spot" aria-hidden="true"></span>
+          <figure class="plate"><span class="figl">Fig. 08</span><div class="v-flow" dir="ltr"><span class="node">Microsoft Lists</span><i class="wire" aria-hidden="true"><b></b></i><span class="node">Power Automate</span><i class="wire" aria-hidden="true"><b></b></i><span class="node">AI model on AWS</span><i class="wire" aria-hidden="true"><b></b></i><span class="node">Dataverse</span></div></figure>
+          <div class="tbody">
+            <div class="tmeta"><span></span><span class="badge">UNRWA internship</span></div>
+            <h3 class="ttl font-display"><span class="u">Applicant Tracking System (ATS)</span></h3>
+            <div class="tstack font-mono"><span class="text-lane">Stack</span>Power Apps, Power Automate, Dataverse, Microsoft Lists, Low-code</div>
+            <p class="tdesc">A Microsoft Power Platform solution matching CVs to job descriptions.</p>
+            <button type="button" class="read u font-mono" data-case="8" aria-haspopup="dialog"><span>Read the case study</span></button>
+          </div>
+          <div class="case" hidden>
+            <h2 class="font-display ctitle">Applicant Tracking System (ATS)</h2>
+            <dl class="cdl">
+              <div><dt>Problem</dt><dd>Initial candidate screening at UNRWA was manual, during wartime emergency operations in Gaza.</dd></div>
+              <div><dt>What I built</dt><dd>An enterprise-grade Applicant Tracking System built on the Microsoft Power Platform. It matches candidate CVs against job descriptions to streamline the hiring pipeline. Power Automate flows triggered from Microsoft Lists drive the matching process and update structured candidate data directly within Dataverse.</dd></div>
+              <div><dt>Key work</dt><dd><ul><li>Automated CV screening and matching workflows via Power Automate</li><li>Custom candidate management dashboards designed with Power Apps</li><li>Enterprise relational data modeling utilizing Microsoft Dataverse</li></ul></dd></div>
+              <div><dt>Stack</dt><dd>Power Apps, Power Automate, Dataverse, Microsoft Lists, Low-code</dd></div>
+              <div class="cres"><dt>Result</dt><dd>Manual initial candidate screening removed; presented to senior DITID leadership.</dd></div>
+            </dl>
+            <p class="clinks font-mono"></p>
+          </div>
+        </article>
+        <article id="project-9" class="pcard tile s1 md2" data-cat="infra">
+          <span class="spot" aria-hidden="true"></span>
+          <figure class="plate"><span class="figl">Fig. 09</span><svg class="v-topo" viewBox="0 0 240 120" aria-hidden="true">
+  <g class="links"><path d="M120 22 V52"/><path d="M120 60 L50 98"/><path d="M120 60 V98"/><path d="M120 60 L190 98"/></g>
+  <rect x="96" y="8" width="48" height="16" rx="2" class="dev"/><text x="120" y="19.5">FW</text>
+  <rect x="96" y="50" width="48" height="16" rx="2" class="dev"/><text x="120" y="61.5">CORE</text>
+  <circle cx="50" cy="102" r="7" class="host"/><circle cx="120" cy="102" r="7" class="host"/><circle cx="190" cy="102" r="7" class="host"/>
+  <text x="50" y="118">VLAN 10</text><text x="120" y="118">VLAN 20</text><text x="190" y="118">VLAN 30</text>
+  <circle r="2.5" class="pkt"><animateMotion dur="2.6s" repeatCount="indefinite" path="M50 98 L120 60 V22"/></circle>
+</svg></figure>
+          <div class="tbody">
+            <div class="tmeta"><span></span><span class="badge">Hands-on lab</span></div>
+            <h3 class="ttl font-display"><span class="u">Enterprise Network &amp; Virtualization Lab</span></h3>
+            <div class="tstack font-mono"><span class="text-lane">Stack</span>Fortinet, Cisco, VLANs, Hyper-V, VMware, Linux, Windows Server</div>
+            <p class="tdesc">Network infrastructure and virtualization lab with VLANs, firewalls, and VMs.</p>
+            <button type="button" class="read u font-mono" data-case="9" aria-haspopup="dialog"><span>Read the case study</span></button>
+          </div>
+          <div class="case" hidden>
+            <h2 class="font-display ctitle">Enterprise Network &amp; Virtualization Lab</h2>
+            <dl class="cdl">
+              <div><dt>Problem</dt><dd>Practice building, securing and running an enterprise network and the servers on it.</dd></div>
+              <div><dt>What I built</dt><dd>A comprehensive network engineering and infrastructure lab involving PoE Layer 2 / Layer 3 switch configuration (VLANs, subnetting) via CLI and web interface, Fortinet firewall policies, Wi-Fi access points, structured cabling, and UPS administration. It includes a robust virtualization environment running Windows Server, Linux, and Windows client VMs across Hyper-V and VMware Workstation.</dd></div>
+              <div><dt>Key work</dt><dd><ul><li>Layer 2/3 switch configuration and secure inter-VLAN routing</li><li>Fortinet firewall policy implementation and network security administration</li><li>Hypervisor provisioning for multi-tenant and cross-platform OS environments</li></ul></dd></div>
+              <div><dt>Stack</dt><dd>Fortinet, Cisco, VLANs, Hyper-V, VMware, Linux, Windows Server</dd></div>
+              
+            </dl>
+            <p class="clinks font-mono"></p>
+          </div>
+        </article>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 04 — EXPERIENCE -->
+<!-- 03 — EXPERIENCE -->
 <section id="experience" data-sec class="relative">
   <div class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16">
     <div class="hl h-px bg-rule"></div>
     <div class="flex items-center justify-between py-5">
       <div class="secnum flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.14em] ar-up">
-        <span class="text-seal">04</span><span class="text-ink/40">—</span><span>Experience</span>
+        <span class="text-seal">03</span><span class="text-ink/40">—</span><span>Experience</span>
         <span class="relative ms-3 hidden h-px w-16 bg-ink/25 sm:block" aria-hidden="true"><span class="scrub-m absolute -top-[3px] h-[7px] w-px bg-seal" style="inset-inline-start:0%"></span></span>
         <span class="scrub-v hidden tabular-nums text-ink/60 sm:inline" aria-hidden="true">0.00</span>
       </div>
-      <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink/60">04 / 06</span>
+      <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink/60">03 / 05</span>
     </div>
     <div class="pb-20 pt-10 lg:pb-40 lg:pt-14">
       <h2 class="font-display text-[48px] font-light leading-none tracking-[-0.03em] lg:text-[72px]">Experience</h2>
@@ -537,253 +717,80 @@ tailwind.config = {
   </div>
 </section>
 
-<!-- 05 — PROJECTS -->
-<section id="projects" data-sec class="relative">
+<!-- 04 — SKILLS -->
+<section id="skills" data-sec class="relative">
   <div class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16">
     <div class="hl h-px bg-rule"></div>
     <div class="flex items-center justify-between py-5">
       <div class="secnum flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.14em] ar-up">
-        <span class="text-seal">05</span><span class="text-ink/40">—</span><span>Projects</span>
+        <span class="text-seal">04</span><span class="text-ink/40">—</span><span>Skills</span>
         <span class="relative ms-3 hidden h-px w-16 bg-ink/25 sm:block" aria-hidden="true"><span class="scrub-m absolute -top-[3px] h-[7px] w-px bg-seal" style="inset-inline-start:0%"></span></span>
         <span class="scrub-v hidden tabular-nums text-ink/60 sm:inline" aria-hidden="true">0.00</span>
       </div>
-      <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink/60">05 / 06</span>
+      <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink/60">04 / 05</span>
     </div>
-    <div class="pb-20 pt-10 lg:pb-40 lg:pt-14">
-      <h2 class="font-display text-[48px] font-light leading-none tracking-[-0.03em] lg:text-[72px]">Projects</h2>
-
-      <div id="project-filters" class="mt-12 flex flex-wrap gap-2 font-mono lg:mt-16" role="group" aria-label="Filter projects"><button type="button" class="fbtn" data-f="all" aria-pressed="true"><span>All</span> <sup class="fcount"></sup></button><button type="button" class="fbtn" data-f="backend" aria-pressed="false"><span>Backend</span> <sup class="fcount"></sup></button><button type="button" class="fbtn" data-f="automation" aria-pressed="false"><span>Automation</span> <sup class="fcount"></sup></button><button type="button" class="fbtn" data-f="ai" aria-pressed="false"><span>AI</span> <sup class="fcount"></sup></button><button type="button" class="fbtn" data-f="infra" aria-pressed="false"><span>Infrastructure</span> <sup class="fcount"></sup></button></div>
-      <div id="projects-grid" class="mt-6">
-        <article id="project-1" class="pcard tile s1" data-cat="backend ai">
-          <span class="spot" aria-hidden="true"></span>
-          <figure class="plate"><span class="figl">Fig. 01</span><ul class="v-check" dir="ltr"><li><span class="box"></span>Describe the feature</li><li><span class="box"></span>AI drafts sprints</li><li><span class="box"></span>Commit to board</li></ul></figure>
-          <div class="tbody">
-            <div class="tmeta"><span class="tnum"><span class="text-seal">01</span><span class="opacity-50">/09</span></span><span class="badge">Open source</span></div>
-            <h3 class="ttl font-display"><span class="u">TaskMind</span></h3>
-            <div class="tstack font-mono"><span class="text-lane">Stack</span>Laravel 13, PHP 8.4, laravel/ai SDK, Alpine.js, Tailwind CSS v4, Chart.js</div>
-            <p class="tdesc">AI-powered Agile productivity tool and collaborative task management planner.</p>
-            <button type="button" class="read u font-mono" data-case="1" aria-haspopup="dialog"><span>Read the case study</span></button>
-          </div>
-          <div class="case" hidden>
-            <p class="font-mono cnum"><span class="text-seal">01</span> / 09</p>
-            <h2 class="font-display ctitle">TaskMind</h2>
-            <dl class="cdl">
-              <div><dt>Problem</dt><dd>Turning a feature idea into sprints, tasks and estimates by hand is slow, and burndown charts built on whole tasks move in jumps.</dd></div>
-              <div><dt>What I built</dt><dd>TaskMind is a high-performance productivity tool bridging traditional Agile workflows (Sprints, Story Points, checklists) with agentic AI planning. Users converse with a database-backed AI agent that generates a structured Agile roadmap (JSON schema), which can then be committed directly to the database in a single transaction. The platform calculates fractional story points based on subtask completion to render precise, staircase-free burndown charts using Chart.js.</dd></div>
-              <div><dt>Key work</dt><dd><ul><li>Structured AI output validation using laravel/ai JsonSchema contracts</li><li>Fractional story point burndown charts with Alpine.js &amp; Chart.js integration</li><li>Headless authentication with WebAuthn (Passkeys) and 2FA via Laravel Fortify</li></ul></dd></div>
-              <div><dt>Stack</dt><dd>Laravel 13, PHP 8.4, laravel/ai SDK, Alpine.js, Tailwind CSS v4, Chart.js</dd></div>
-              
-            </dl>
-            <p class="clinks font-mono"><a class="u" href="https://github.com/mah-creator/smart-task" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
-          </div>
-        </article>
-        <article id="project-2" class="pcard tile s1" data-cat="backend">
-          <span class="spot" aria-hidden="true"></span>
-          <figure class="plate"><span class="figl">Fig. 02</span><div class="v-api" dir="ltr"><div class="ln req">POST /api/projects/7/files</div><div class="ln ok">201 Created</div><div class="ln body">{ "file": "3f9c2e1a-….pdf" }</div><span class="caret" aria-hidden="true"></span></div></figure>
-          <div class="tbody">
-            <div class="tmeta"><span class="tnum"><span class="text-seal">02</span><span class="opacity-50">/09</span></span><span class="badge">Open source</span></div>
-            <h3 class="ttl font-display"><span class="u">ClientPortal Workspace</span></h3>
-            <div class="tstack font-mono"><span class="text-lane">Stack</span>React, TypeScript, .NET 9.0, SignalR, SQLite, Tailwind CSS, shadcn/ui</div>
-            <p class="tdesc">Secure role-based workspace bridging freelancers and clients with real-time sync.</p>
-            <button type="button" class="read u font-mono" data-case="2" aria-haspopup="dialog"><span>Read the case study</span></button>
-          </div>
-          <div class="case" hidden>
-            <p class="font-mono cnum"><span class="text-seal">02</span> / 09</p>
-            <h2 class="font-display ctitle">ClientPortal Workspace</h2>
-            <dl class="cdl">
-              <div><dt>Problem</dt><dd>Freelancers juggle messaging apps, email threads and file links to keep clients updated, so deadlines slip, files get lost and clients can&#x27;t see progress.</dd></div>
-              <div><dt>What I built</dt><dd>ClientPortal is a decoupled single-page workspace for freelancers and clients to streamline project execution, task management, and asset delivery. Features role-based workspaces for Admins, Freelancers, and Customers. Integrates real-time SignalR notifications for progress tracking and task status shifts, and provides a secure file uploads registry with GUID-based filename obfuscation.</dd></div>
-              <div><dt>Key work</dt><dd><ul><li>Bi-directional real-time communication via ASP.NET SignalR Hubs</li><li>Secure GUID-hashed file upload pipeline and localized storage system</li><li>Role-based React routing checks avoiding flash frames or flickering on reload</li></ul></dd></div>
-              <div><dt>Stack</dt><dd>React, TypeScript, .NET 9.0, SignalR, SQLite, Tailwind CSS, shadcn/ui</dd></div>
-              
-            </dl>
-            <p class="clinks font-mono"><a class="u" href="https://github.com/mah-creator/Client-Portal-Web-App" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
-          </div>
-        </article>
-        <article id="project-3" class="pcard tile s1 md2" data-cat="backend">
-          <span class="spot" aria-hidden="true"></span>
-          <figure class="plate"><span class="figl">Fig. 03</span><div class="v-api" dir="ltr"><div class="ln req">POST /appointments  { }</div><div class="ln ok">400 Bad Request</div><div class="ln body">{ "error": "Validation failed" }</div><span class="caret" aria-hidden="true"></span></div></figure>
-          <div class="tbody">
-            <div class="tmeta"><span class="tnum"><span class="text-seal">03</span><span class="opacity-50">/09</span></span><span class="badge">Upwork contract</span></div>
-            <h3 class="ttl font-display"><span class="u">Clinic Booking API &amp; Package Audit</span></h3>
-            <div class="tstack font-mono"><span class="text-lane">Stack</span>Node.js 22, Express 5, Prisma 7, PostgreSQL, TypeScript (strict)</div>
-            <p class="tdesc">Express 5 clinic booking backend built for a paid QA audit of an open-source error-handling package.</p>
-            <button type="button" class="read u font-mono" data-case="3" aria-haspopup="dialog"><span>Read the case study</span></button>
-          </div>
-          <div class="case" hidden>
-            <p class="font-mono cnum"><span class="text-seal">03</span> / 09</p>
-            <h2 class="font-display ctitle">Clinic Booking API &amp; Package Audit</h2>
-            <dl class="cdl">
-              <div><dt>Problem</dt><dd>The open-source package ds-express-errors needed an independent reliability audit against a realistic Express 5 API.</dd></div>
-              <div><dt>What I built</dt><dd>A full Clinic Booking API in Node.js 22, Express 5.2.1, Prisma 7.9.1 and PostgreSQL, written in strict TypeScript, built to exercise the middleware pipelines and error-recovery paths of ds-express-errors during a formal reliability audit.</dd></div>
-              <div><dt>Key work</dt><dd><ul><li>10 technical findings across package versions 1.9.0 to 1.9.2</li><li>Critical Zod validation data-loss bug reported upstream (#116)</li><li>Express 5 HTML 404 leaks and undocumented NODE_ENV production defaults</li><li>QA audit report, review and test results documents</li></ul></dd></div>
-              <div><dt>Stack</dt><dd>Node.js 22, Express 5, Prisma 7, PostgreSQL, TypeScript (strict)</dd></div>
-              <div class="cres"><dt>Result</dt><dd>10 findings delivered to the package author, including a critical bug filed as issue #116.</dd></div>
-            </dl>
-            <p class="clinks font-mono"><a class="u" href="https://github.com/mah-creator/ds-express-audit-project" target="_blank" rel="noopener noreferrer">Code on GitHub</a><a class="u" href="https://github.com/Dianka05/ds-express-errors/issues/116" target="_blank" rel="noopener noreferrer">Issue #116</a></p>
-          </div>
-        </article>
-        <article id="project-4" class="pcard tile s2 inv" data-cat="automation ai">
-          <span class="spot" aria-hidden="true"></span>
-          <figure class="plate"><span class="figl">Fig. 04</span><div class="v-flow" dir="ltr"><span class="node">WhatsApp message</span><i class="wire" aria-hidden="true"><b></b></i><span class="node">LangChain extractor</span><i class="wire" aria-hidden="true"><b></b></i><span class="node">Order state machine</span><i class="wire" aria-hidden="true"><b></b></i><span class="node">Kitchen group</span></div></figure>
-          <div class="tbody">
-            <div class="tmeta"><span class="tnum"><span class="text-seal">04</span><span class="opacity-50">/09</span></span><span class="badge">Private build</span></div>
-            <h3 class="ttl font-display"><span class="u">WhatsApp Order Automation Pipeline</span></h3>
-            <div class="tstack font-mono"><span class="text-lane">Stack</span>n8n, LangChain, OpenAI API, WAHA, Railway, State Machine</div>
-            <p class="tdesc">A 30-node n8n pipeline automating restaurant orders via WhatsApp.</p>
-            <button type="button" class="read u font-mono" data-case="4" aria-haspopup="dialog"><span>Read the case study</span></button>
-          </div>
-          <div class="case" hidden>
-            <p class="font-mono cnum"><span class="text-seal">04</span> / 09</p>
-            <h2 class="font-display ctitle">WhatsApp Order Automation Pipeline</h2>
-            <dl class="cdl">
-              <div><dt>Problem</dt><dd>Restaurant orders arrived as free-text WhatsApp messages that staff had to read, structure and follow up by hand.</dd></div>
-              <div><dt>What I built</dt><dd>A 30-node n8n pipeline that turns customer WhatsApp messages into tracked orders, using a LangChain Information Extractor to structure free-text requests and an order state machine to follow each order through to delivery. Staff confirm orders and assign drivers through commands restricted to an authorized sender, while the kitchen is notified in a WhatsApp group. Messages are sent through a self-hosted WAHA gateway on Railway.</dd></div>
-              <div><dt>Key work</dt><dd><ul><li>State machine order tracking bridging multi-actor workflows</li><li>LangChain Information Extractor converting free-text to structured orders</li><li>Self-hosted WAHA gateway on Railway for seamless WhatsApp integration</li></ul></dd></div>
-              <div><dt>Stack</dt><dd>n8n, LangChain, OpenAI API, WAHA, Railway, State Machine</dd></div>
-              
-            </dl>
-            <p class="clinks font-mono"></p>
-          </div>
-        </article>
-        <article id="project-5" class="pcard tile s1" data-cat="ai backend">
-          <span class="spot" aria-hidden="true"></span>
-          <figure class="plate"><span class="figl">Fig. 05</span><div class="v-doc" dir="ltr"><div class="sheet"><span class="bar w9"></span><span class="bar w7"></span><span class="bar w8"></span><span class="bar w5"></span><span class="scan" aria-hidden="true"></span></div><div class="chips"><span class="chip-x">&lt;write&gt;</span><span class="chip-x">&lt;rewrite&gt;</span><span class="chip-x">&lt;replace&gt;</span></div></div></figure>
-          <div class="tbody">
-            <div class="tmeta"><span class="tnum"><span class="text-seal">05</span><span class="opacity-50">/09</span></span><span class="badge">Open source</span></div>
-            <h3 class="ttl font-display"><span class="u">WriteAI Co-Pilot (DevLog)</span></h3>
-            <div class="tstack font-mono"><span class="text-lane">Stack</span>Laravel v13.7, PHP 8.4, laravel/ai SDK, Tailwind CSS v4, Pusher, Alpine.js</div>
-            <p class="tdesc">Blogging platform with streaming AI editor integration and semantic search.</p>
-            <button type="button" class="read u font-mono" data-case="5" aria-haspopup="dialog"><span>Read the case study</span></button>
-          </div>
-          <div class="case" hidden>
-            <p class="font-mono cnum"><span class="text-seal">05</span> / 09</p>
-            <h2 class="font-display ctitle">WriteAI Co-Pilot (DevLog)</h2>
-            <dl class="cdl">
-              <div><dt>Problem</dt><dd>Writers need more than a plain editor: an assistant that edits the draft directly, writes SEO metadata, and search that finds posts by meaning.</dd></div>
-              <div><dt>What I built</dt><dd>WriteAI (DevLog) is a blogging and publishing engine enhanced with agentic AI writing capabilities. Features a stateful AI co-pilot streaming XML-like tags (&lt;title&gt;, &lt;write&gt;, &lt;rewrite&gt;, &lt;replace&gt;) into the Markdown editor via a JS fetch delta-parser. Implements automatic SEO metadata extraction, cross-driver hybrid vector search with relational SQL fallback, and multi-tenant Eloquent scopes for writers.</dd></div>
-              <div><dt>Key work</dt><dd><ul><li>Delta-aware streaming parser supporting malformed XML chunks in the editor</li><li>Dynamic database-independent vector search wrapper (MySQL/PostgreSQL)</li><li>Contextual multi-tenant global scopes protecting queued console workers</li></ul></dd></div>
-              <div><dt>Stack</dt><dd>Laravel v13.7, PHP 8.4, laravel/ai SDK, Tailwind CSS v4, Pusher, Alpine.js</dd></div>
-              
-            </dl>
-            <p class="clinks font-mono"><a class="u" href="https://github.com/mah-creator/elancer-write-ai-project" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
-          </div>
-        </article>
-        <article id="project-6" class="pcard tile s1 md2" data-cat="backend ai">
-          <span class="spot" aria-hidden="true"></span>
-          <figure class="plate"><span class="figl">Fig. 06</span><div class="v-doc" dir="ltr"><div class="sheet"><span class="bar w9"></span><span class="bar w7"></span><span class="bar w8"></span><span class="bar w5"></span><span class="scan" aria-hidden="true"></span></div><div class="chips"><span class="chip-x">resume.pdf</span><span class="chip-x">skills</span><span class="chip-x">suitability</span></div></div></figure>
-          <div class="tbody">
-            <div class="tmeta"><span class="tnum"><span class="text-seal">06</span><span class="opacity-50">/09</span></span><span class="badge">Open source</span></div>
-            <h3 class="ttl font-display"><span class="u">Shaghal Recruitment Platform</span></h3>
-            <div class="tstack font-mono"><span class="text-lane">Stack</span>Laravel 12, PHP 8.2, MariaDB, OpenAI API, Cloudflare R2, Pest PHP</div>
-            <p class="tdesc">AI-enhanced recruitment platform and job board with dual-portal analytics.</p>
-            <button type="button" class="read u font-mono" data-case="6" aria-haspopup="dialog"><span>Read the case study</span></button>
-          </div>
-          <div class="case" hidden>
-            <p class="font-mono cnum"><span class="text-seal">06</span> / 09</p>
-            <h2 class="font-display ctitle">Shaghal Recruitment Platform</h2>
-            <dl class="cdl">
-              <div><dt>Problem</dt><dd>Recruiters filter and score candidates by hand, and recruitment tools are often split across separate systems.</dd></div>
-              <div><dt>What I built</dt><dd>Shaghal is a monorepo job board platform containing a client-facing portal (job-app) and a backoffice dashboard (job-backoffice) sharing a DRY Eloquent data layer packaged as a local Composer library. Features automated resume parsing and matching scores via OpenAI, stateless cloud storage integration using Cloudflare R2, and real-time dashboard analytics like job conversion rates.</dd></div>
-              <div><dt>Key work</dt><dd><ul><li>Shared-package monorepo architecture loaded via local Composer path mapping</li><li>OpenAI Suitability Score analysis and PDF file extraction services</li><li>State-free cloud file pipeline utilizing S3-compatible R2 storage</li></ul></dd></div>
-              <div><dt>Stack</dt><dd>Laravel 12, PHP 8.2, MariaDB, OpenAI API, Cloudflare R2, Pest PHP</dd></div>
-              
-            </dl>
-            <p class="clinks font-mono"><a class="u" href="https://github.com/mah-creator/job-board" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
-          </div>
-        </article>
-        <article id="project-7" class="pcard tile s2" data-cat="backend">
-          <span class="spot" aria-hidden="true"></span>
-          <figure class="plate"><span class="figl">Fig. 07</span><div class="v-api" dir="ltr"><div class="ln req">GET /clinics?lat=31.50&amp;lng=34.47</div><div class="ln ok">200 OK</div><div class="ln body">[ { "clinic": "…", "km": 1.2 } ]</div><span class="caret" aria-hidden="true"></span></div></figure>
-          <div class="tbody">
-            <div class="tmeta"><span class="tnum"><span class="text-seal">07</span><span class="opacity-50">/09</span></span><span class="badge">Open source</span></div>
-            <h3 class="ttl font-display"><span class="u">HealthcareBookings API</span></h3>
-            <div class="tstack font-mono"><span class="text-lane">Stack</span>C#, .NET 9.0, EF Core 9.0, CQRS, MediatR, FluentValidation, PostgreSQL</div>
-            <p class="tdesc">High-performance medical scheduling and clinic management backend API.</p>
-            <button type="button" class="read u font-mono" data-case="7" aria-haspopup="dialog"><span>Read the case study</span></button>
-          </div>
-          <div class="case" hidden>
-            <p class="font-mono cnum"><span class="text-seal">07</span> / 09</p>
-            <h2 class="font-display ctitle">HealthcareBookings API</h2>
-            <dl class="cdl">
-              <div><dt>Problem</dt><dd>Matching patients with doctors across clinics is complex, and rescheduling must never double-book a slot.</dd></div>
-              <div><dt>What I built</dt><dd>HealthcareBookings is a scheduling and clinic discovery API designed around Clean Architecture and CQRS principles. It implements atomic rescheduling with database savepoints (ensuring transactional safety against double-booking) and geolocation clinic search using the Haversine formula. It features stateful JWT token validation with active session revocation (immediate server-side invalidation on logout).</dd></div>
-              <div><dt>Key work</dt><dd><ul><li>Clean Architecture &amp; CQRS pattern orchestrations via MediatR handlers</li><li>Atomic rescheduling transactions using EF Core Database Savepoints</li><li>Stateful JWT logout middleware interceptor validating active tokens in DB</li></ul></dd></div>
-              <div><dt>Stack</dt><dd>C#, .NET 9.0, EF Core 9.0, CQRS, MediatR, FluentValidation, PostgreSQL</dd></div>
-              
-            </dl>
-            <p class="clinks font-mono"><a class="u" href="https://github.com/mah-creator/HealthcareBookings" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
-          </div>
-        </article>
-        <article id="project-8" class="pcard tile s2 inv" data-cat="automation ai">
-          <span class="spot" aria-hidden="true"></span>
-          <figure class="plate"><span class="figl">Fig. 08</span><div class="v-flow" dir="ltr"><span class="node">Microsoft Lists</span><i class="wire" aria-hidden="true"><b></b></i><span class="node">Power Automate</span><i class="wire" aria-hidden="true"><b></b></i><span class="node">AI model on AWS</span><i class="wire" aria-hidden="true"><b></b></i><span class="node">Dataverse</span></div></figure>
-          <div class="tbody">
-            <div class="tmeta"><span class="tnum"><span class="text-seal">08</span><span class="opacity-50">/09</span></span><span class="badge">UNRWA internship</span></div>
-            <h3 class="ttl font-display"><span class="u">Applicant Tracking System (ATS)</span></h3>
-            <div class="tstack font-mono"><span class="text-lane">Stack</span>Power Apps, Power Automate, Dataverse, Microsoft Lists, Low-code</div>
-            <p class="tdesc">A Microsoft Power Platform solution matching CVs to job descriptions.</p>
-            <button type="button" class="read u font-mono" data-case="8" aria-haspopup="dialog"><span>Read the case study</span></button>
-          </div>
-          <div class="case" hidden>
-            <p class="font-mono cnum"><span class="text-seal">08</span> / 09</p>
-            <h2 class="font-display ctitle">Applicant Tracking System (ATS)</h2>
-            <dl class="cdl">
-              <div><dt>Problem</dt><dd>Initial candidate screening at UNRWA was manual, during wartime emergency operations in Gaza.</dd></div>
-              <div><dt>What I built</dt><dd>An enterprise-grade Applicant Tracking System built on the Microsoft Power Platform. It matches candidate CVs against job descriptions to streamline the hiring pipeline. Power Automate flows triggered from Microsoft Lists drive the matching process and update structured candidate data directly within Dataverse.</dd></div>
-              <div><dt>Key work</dt><dd><ul><li>Automated CV screening and matching workflows via Power Automate</li><li>Custom candidate management dashboards designed with Power Apps</li><li>Enterprise relational data modeling utilizing Microsoft Dataverse</li></ul></dd></div>
-              <div><dt>Stack</dt><dd>Power Apps, Power Automate, Dataverse, Microsoft Lists, Low-code</dd></div>
-              <div class="cres"><dt>Result</dt><dd>Manual initial candidate screening removed; presented to senior DITID leadership.</dd></div>
-            </dl>
-            <p class="clinks font-mono"></p>
-          </div>
-        </article>
-        <article id="project-9" class="pcard tile s1 md2" data-cat="infra">
-          <span class="spot" aria-hidden="true"></span>
-          <figure class="plate"><span class="figl">Fig. 09</span><svg class="v-topo" viewBox="0 0 240 120" aria-hidden="true">
-  <g class="links"><path d="M120 22 V52"/><path d="M120 60 L50 98"/><path d="M120 60 V98"/><path d="M120 60 L190 98"/></g>
-  <rect x="96" y="8" width="48" height="16" rx="2" class="dev"/><text x="120" y="19.5">FW</text>
-  <rect x="96" y="50" width="48" height="16" rx="2" class="dev"/><text x="120" y="61.5">CORE</text>
-  <circle cx="50" cy="102" r="7" class="host"/><circle cx="120" cy="102" r="7" class="host"/><circle cx="190" cy="102" r="7" class="host"/>
-  <text x="50" y="118">VLAN 10</text><text x="120" y="118">VLAN 20</text><text x="190" y="118">VLAN 30</text>
-  <circle r="2.5" class="pkt"><animateMotion dur="2.6s" repeatCount="indefinite" path="M50 98 L120 60 V22"/></circle>
-</svg></figure>
-          <div class="tbody">
-            <div class="tmeta"><span class="tnum"><span class="text-seal">09</span><span class="opacity-50">/09</span></span><span class="badge">Hands-on lab</span></div>
-            <h3 class="ttl font-display"><span class="u">Enterprise Network &amp; Virtualization Lab</span></h3>
-            <div class="tstack font-mono"><span class="text-lane">Stack</span>Fortinet, Cisco, VLANs, Hyper-V, VMware, Linux, Windows Server</div>
-            <p class="tdesc">Network infrastructure and virtualization lab with VLANs, firewalls, and VMs.</p>
-            <button type="button" class="read u font-mono" data-case="9" aria-haspopup="dialog"><span>Read the case study</span></button>
-          </div>
-          <div class="case" hidden>
-            <p class="font-mono cnum"><span class="text-seal">09</span> / 09</p>
-            <h2 class="font-display ctitle">Enterprise Network &amp; Virtualization Lab</h2>
-            <dl class="cdl">
-              <div><dt>Problem</dt><dd>Practice building, securing and running an enterprise network and the servers on it.</dd></div>
-              <div><dt>What I built</dt><dd>A comprehensive network engineering and infrastructure lab involving PoE Layer 2 / Layer 3 switch configuration (VLANs, subnetting) via CLI and web interface, Fortinet firewall policies, Wi-Fi access points, structured cabling, and UPS administration. It includes a robust virtualization environment running Windows Server, Linux, and Windows client VMs across Hyper-V and VMware Workstation.</dd></div>
-              <div><dt>Key work</dt><dd><ul><li>Layer 2/3 switch configuration and secure inter-VLAN routing</li><li>Fortinet firewall policy implementation and network security administration</li><li>Hypervisor provisioning for multi-tenant and cross-platform OS environments</li></ul></dd></div>
-              <div><dt>Stack</dt><dd>Fortinet, Cisco, VLANs, Hyper-V, VMware, Linux, Windows Server</dd></div>
-              
-            </dl>
-            <p class="clinks font-mono"></p>
-          </div>
-        </article>
+    <div class="grid grid-cols-12 gap-x-6 pb-20 pt-10 lg:pb-40 lg:pt-14">
+      <h2 class="col-span-12 font-display text-[48px] font-light leading-none tracking-[-0.03em] lg:col-span-4 lg:text-[72px]">Skills</h2>
+      <div class="col-span-12 mt-8 flex items-end font-mono text-[11px] uppercase tracking-[0.14em] text-ink/60 ar-up lg:col-span-8 lg:mt-0 lg:justify-end">
+        <span class="text-lane">Domain → Stack</span>
       </div>
+      <ol id="skills-list" class="col-span-12 mt-10 border-b border-rule lg:mt-16">
+        <li id="skill-1" class="srow grid grid-cols-12 items-baseline gap-x-6 border-t border-rule py-6 lg:py-7">
+          <span class="col-span-2 font-mono text-[12px] text-ink/60 md:col-span-1">03.1</span>
+          <h3 class="col-span-10 font-display text-[26px] leading-tight tracking-[-0.02em] md:col-span-5 lg:text-[34px]"><span class="u">Backend Frameworks &amp; Runtimes</span></h3>
+          <p class="col-span-10 col-start-3 mt-3 text-[13px] md:col-span-6 md:col-start-auto md:mt-0"><span class="font-mono text-[12.5px] leading-6 text-ink/80">Laravel (PHP 8.2+ / 12 / 13), ASP.NET Core (.NET 9.0), Node.js (22+), Express 5, C#, TypeScript (strict)</span></p>
+        </li>
+        <li id="skill-2" class="srow grid grid-cols-12 items-baseline gap-x-6 border-t border-rule py-6 lg:py-7">
+          <span class="col-span-2 font-mono text-[12px] text-ink/60 md:col-span-1">03.2</span>
+          <h3 class="col-span-10 font-display text-[26px] leading-tight tracking-[-0.02em] md:col-span-5 lg:text-[34px]"><span class="u">Databases &amp; ORMs</span></h3>
+          <p class="col-span-10 col-start-3 mt-3 text-[13px] md:col-span-6 md:col-start-auto md:mt-0"><span class="font-mono text-[12.5px] leading-6 text-ink/80">PostgreSQL, MySQL, MariaDB, SQLite, Prisma 7, EF Core 9.0, Eloquent ORM</span></p>
+        </li>
+        <li id="skill-3" class="srow grid grid-cols-12 items-baseline gap-x-6 border-t border-rule py-6 lg:py-7">
+          <span class="col-span-2 font-mono text-[12px] text-ink/60 md:col-span-1">03.3</span>
+          <h3 class="col-span-10 font-display text-[26px] leading-tight tracking-[-0.02em] md:col-span-5 lg:text-[34px]"><span class="u">Architecture &amp; Testing</span></h3>
+          <p class="col-span-10 col-start-3 mt-3 text-[13px] md:col-span-6 md:col-start-auto md:mt-0"><span class="font-mono text-[12.5px] leading-6 text-ink/80">Clean Architecture, CQRS, MediatR, RESTful APIs, OOP, multi-tenant scopes, Pest PHP, Vitest, QA auditing</span></p>
+        </li>
+        <li id="skill-4" class="srow grid grid-cols-12 items-baseline gap-x-6 border-t border-rule py-6 lg:py-7">
+          <span class="col-span-2 font-mono text-[12px] text-ink/60 md:col-span-1">03.4</span>
+          <h3 class="col-span-10 font-display text-[26px] leading-tight tracking-[-0.02em] md:col-span-5 lg:text-[34px]"><span class="u">Automation &amp; Low-Code</span></h3>
+          <p class="col-span-10 col-start-3 mt-3 text-[13px] md:col-span-6 md:col-start-auto md:mt-0"><span class="font-mono text-[12.5px] leading-6 text-ink/80">n8n (multi-node state machines), Microsoft Power Platform (Power Apps, Power Automate, Dataverse), WAHA</span></p>
+        </li>
+        <li id="skill-5" class="srow grid grid-cols-12 items-baseline gap-x-6 border-t border-rule py-6 lg:py-7">
+          <span class="col-span-2 font-mono text-[12px] text-ink/60 md:col-span-1">03.5</span>
+          <h3 class="col-span-10 font-display text-[26px] leading-tight tracking-[-0.02em] md:col-span-5 lg:text-[34px]"><span class="u">AI Integration</span></h3>
+          <p class="col-span-10 col-start-3 mt-3 text-[13px] md:col-span-6 md:col-start-auto md:mt-0"><span class="font-mono text-[12.5px] leading-6 text-ink/80">laravel/ai SDK, OpenAI API, LangChain, semantic vector search, structured schema extraction</span></p>
+        </li>
+        <li id="skill-6" class="srow grid grid-cols-12 items-baseline gap-x-6 border-t border-rule py-6 lg:py-7">
+          <span class="col-span-2 font-mono text-[12px] text-ink/60 md:col-span-1">03.6</span>
+          <h3 class="col-span-10 font-display text-[26px] leading-tight tracking-[-0.02em] md:col-span-5 lg:text-[34px]"><span class="u">Real-Time Communication</span></h3>
+          <p class="col-span-10 col-start-3 mt-3 text-[13px] md:col-span-6 md:col-start-auto md:mt-0"><span class="font-mono text-[12.5px] leading-6 text-ink/80">ASP.NET Core SignalR, Pusher</span></p>
+        </li>
+        <li id="skill-7" class="srow grid grid-cols-12 items-baseline gap-x-6 border-t border-rule py-6 lg:py-7">
+          <span class="col-span-2 font-mono text-[12px] text-ink/60 md:col-span-1">03.7</span>
+          <h3 class="col-span-10 font-display text-[26px] leading-tight tracking-[-0.02em] md:col-span-5 lg:text-[34px]"><span class="u">Frontend &amp; Tooling</span></h3>
+          <p class="col-span-10 col-start-3 mt-3 text-[13px] md:col-span-6 md:col-start-auto md:mt-0"><span class="font-mono text-[12.5px] leading-6 text-ink/80">React, TypeScript, Tailwind CSS (v3/v4), Alpine.js, Chart.js, Vite, Swagger / OpenAPI</span></p>
+        </li>
+        <li id="skill-8" class="srow grid grid-cols-12 items-baseline gap-x-6 border-t border-rule py-6 lg:py-7">
+          <span class="col-span-2 font-mono text-[12px] text-ink/60 md:col-span-1">03.8</span>
+          <h3 class="col-span-10 font-display text-[26px] leading-tight tracking-[-0.02em] md:col-span-5 lg:text-[34px]"><span class="u">Infrastructure &amp; DevOps</span></h3>
+          <p class="col-span-10 col-start-3 mt-3 text-[13px] md:col-span-6 md:col-start-auto md:mt-0"><span class="font-mono text-[12.5px] leading-6 text-ink/80">Linux, Windows Server, Hyper-V, VMware Workstation, Cisco/Fortinet L2/L3 networking, Cloudflare R2, Railway, AWS</span></p>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
 
-<!-- 06 — CONTACT / COLOPHON -->
+<!-- 05 — CONTACT / COLOPHON -->
 <section id="contact" data-sec class="relative">
   <div class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16">
     <div class="hl h-px bg-rule"></div>
     <div class="flex items-center justify-between py-5">
       <div class="secnum flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.14em] ar-up">
-        <span class="text-seal">06</span><span class="text-ink/40">—</span><span>Contact</span>
+        <span class="text-seal">05</span><span class="text-ink/40">—</span><span>Contact</span>
         <span class="relative ms-3 hidden h-px w-16 bg-ink/25 sm:block" aria-hidden="true"><span class="scrub-m absolute -top-[3px] h-[7px] w-px bg-seal" style="inset-inline-start:0%"></span></span>
         <span class="scrub-v hidden tabular-nums text-ink/60 sm:inline" aria-hidden="true">0.00</span>
       </div>
-      <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink/60">06 / 06</span>
+      <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink/60">05 / 05</span>
     </div>
     <div class="grid grid-cols-12 gap-x-6 pb-20 pt-10 lg:pb-32 lg:pt-14">
       <h2 id="contact-headline" class="col-span-12 font-display text-[clamp(46px,8.6vw,128px)] font-light leading-[0.95] tracking-[-0.035em] ar-lh lg:col-span-11">Available for backend &amp; <em class="italic">automation</em> work<span class="text-seal">.</span></h2>
@@ -927,9 +934,9 @@ tailwind.config = {
   }
 
   /* ===== TONE (added) ===== */
-  var exp=document.getElementById('experience'), expIn=exp.firstElementChild,
+  var exp=document.getElementById('index'), expIn=exp.firstElementChild,
       proj=document.getElementById('projects'), head=document.getElementById('header');
-  var order=['index','summary','skills','experience','projects','contact','footer'].map(function(id){return document.getElementById(id);});
+  var order=['index','projects','experience','skills','contact','footer'].map(function(id){return document.getElementById(id);});
   var darkIds={summary:1,contact:1,footer:1};
 
   function pin(){ // stick Experience so its bottom edge stays on screen
@@ -1006,7 +1013,7 @@ tailwind.config = {
     setTimeout(function(){drawer.hidden=true;scrim.hidden=true;}, calm?0:550);
     if(lastBtn) lastBtn.focus();
   }
-  document.querySelectorAll('#projects-grid .read').forEach(function(b){b.addEventListener('click',function(){openCase(b);});});
+  document.querySelectorAll('#projects .read').forEach(function(b){b.addEventListener('click',function(){openCase(b);});});
   cclose.addEventListener('click',closeCase); scrim.addEventListener('click',closeCase);
   document.addEventListener('keydown',function(e){
     if(drawer.hidden) return;
