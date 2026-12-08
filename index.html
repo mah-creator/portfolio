@@ -339,7 +339,7 @@
   html.cur.guide #cur-dot{opacity:0}
   #cur-say{position:fixed;left:0;top:0;z-index:101;pointer-events:none;opacity:0;transition:opacity .2s}
   #cur-say.show{opacity:1}
-  #cur-say .in{max-width:300px;text-wrap:pretty;padding:9px 13px;border:1px solid rgb(var(--ink));border-radius:14px;background:rgb(var(--paper));color:rgb(var(--ink));
+  #cur-say .in{max-width:300px;padding:9px 13px;border:1px solid rgb(var(--ink));border-radius:14px;background:rgb(var(--paper));color:rgb(var(--ink));
     font:13.5px/1.45 Inter,system-ui,sans-serif;box-shadow:0 12px 26px -16px rgba(10,10,10,.55);transform-origin:0 100%}
   #cur-say.show .in{animation:say-pop .32s cubic-bezier(.3,1.4,.5,1)}
   #cur-say.left .in{transform-origin:100% 100%}
@@ -1253,14 +1253,19 @@
     var HOT='a,button,[role=button],input,select,textarea,label,.tile';
     document.addEventListener('pointermove',function(e){
       if(e.pointerType!=='mouse') return;
-      mx=e.clientX; my=e.clientY;
+      // only record the pointer here; the hit-testing runs once per frame in loop()
+      mx=e.clientX; my=e.clientY; pt=e.target; dirty=true;
       if(!on){on=true;x=mx;y=my;root.classList.add('cur');requestAnimationFrame(loop);}
-      cd.style.transform='translate('+mx+'px,'+my+'px)';
-      var tn=overText(mx,my);
-      root.classList.toggle('cur-hot', !!(e.target.closest&&e.target.closest(HOT)) || !!tn);
-      root.classList.toggle('cur-dark', !!(e.target.closest&&e.target.closest('#summary,#contact,#footer,.tile.inv')));
-      if(guideMove) guideMove(e.target, !!tn);
     },{passive:true});
+    var pt=null, dirty=false, hot=null, dark=null;
+    function sense(){
+      cd.style.transform='translate('+mx+'px,'+my+'px)';
+      var tn=overText(mx,my), c=pt&&pt.closest;
+      var h=!!(c&&pt.closest(HOT))||!!tn, d=!!(c&&pt.closest('#summary,#contact,#footer,.tile.inv'));
+      if(h!==hot){hot=h;root.classList.toggle('cur-hot',h);}
+      if(d!==dark){dark=d;root.classList.toggle('cur-dark',d);}
+      if(guideMove) guideMove(pt, !!tn);
+    }
     var guideMove=null, guideClick=null;
     document.addEventListener('pointerdown',function(e){root.classList.add('cur-down'); if(guideClick) guideClick(e.target);});
     document.addEventListener('pointerup',function(){root.classList.remove('cur-down');});
@@ -1416,6 +1421,9 @@
     gbtn.hidden=false; gbtn.addEventListener('click',toggleGuide);
     setMood('neutral'); applyGuide();
     function loop(){
+      if(dirty){dirty=false;sense();}
+      // settled at the pointer: skip the style writes until it moves again
+      if(Math.abs(mx-x)<0.05&&Math.abs(my-y)<0.05&&Math.abs(vx)<0.02&&Math.abs(vy)<0.02&&!(typeof say!=='undefined'&&say&&say.classList.contains('show'))){ requestAnimationFrame(loop); return; }
       // spring toward the pointer: the drop's centre of mass lags, so it leans and stretches with speed
       var ax=(mx-x)*0.2, ay=(my-y)*0.2;
       vx=(vx+ax)*0.62; vy=(vy+ay)*0.62;
