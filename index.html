@@ -1261,7 +1261,7 @@
     function sense(){
       cd.style.transform='translate('+mx+'px,'+my+'px)';
       var tn=overText(mx,my), c=pt&&pt.closest;
-      var h=!!(c&&pt.closest(HOT))||!!tn, d=!!(c&&pt.closest('#summary,#contact,#footer,.tile.inv'));
+      var h=!!(c&&pt.closest(HOT))||!!tn, d=!!(c&&pt.closest('#summary,#contact,#footer,.tile.inv,.ccta'));
       if(h!==hot){hot=h;root.classList.toggle('cur-hot',h);}
       if(d!==dark){dark=d;root.classList.toggle('cur-dark',d);}
       if(guideMove) guideMove(pt, !!tn);
