@@ -51,7 +51,7 @@
   @keyframes m-rise{from{opacity:0;transform:translateY(14px)}}
   @keyframes m-mask{from{opacity:0;transform:translateY(.28em);clip-path:inset(100% 0 0 0)}to{clip-path:inset(-8% -4% -8% -4%)}}
   @keyframes m-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-  @keyframes m-ping{0%{box-shadow:0 0 0 0 rgba(122,31,31,.5)}70%,100%{box-shadow:0 0 0 8px rgba(122,31,31,0)}}
+  @keyframes m-ping{0%{transform:scale(1);opacity:1}70%,100%{transform:scale(3);opacity:0}}
   @keyframes m-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
 
   /* 1. Page-load sequence (the one big moment): name, portrait frame, meta, spec rows, ticker */
@@ -69,7 +69,10 @@
   #hero-ticker{animation:m-rise .8s cubic-bezier(.2,.7,0,1) 1.15s backwards}
 
   /* 2. Live details: status dot pulses, scroll-progress hairline under the masthead */
-  #hero-ticker .rounded-full{animation:m-ping 2.4s ease-out 2s infinite}
+  #index>:first-child{will-change:transform,opacity}
+  #progress{will-change:transform}
+  #hero-ticker .rounded-full{position:relative}
+  #hero-ticker .rounded-full::after{content:'';position:absolute;inset:0;border-radius:50%;background:rgba(122,31,31,.5);opacity:0;will-change:transform,opacity;animation:m-ping 2.4s ease-out 2s infinite}
   #progress{position:absolute;inset-inline:0;bottom:-1px;height:2px;background:rgb(var(--seal));transform:scaleX(0);transform-origin:left center;pointer-events:none}
   [dir=rtl] #progress{transform-origin:right center}
 
@@ -163,15 +166,16 @@
   .v-flow .wire b{position:absolute;left:-2px;top:0;width:5px;height:5px;border-radius:50%;background:rgb(var(--seal));opacity:0}
   :is(.tile:hover,.tile:focus-within,#case-body) .v-flow .wire b{animation:m-flow .9s linear infinite}
   :is(.tile:hover,.tile:focus-within,#case-body) .v-flow .wire:nth-of-type(2) b{animation-delay:.3s}:is(.tile:hover,.tile:focus-within,#case-body) .v-flow .wire:nth-of-type(3) b{animation-delay:.6s}
-  @keyframes m-flow{0%{top:0;opacity:0}20%{opacity:1}80%{opacity:1}100%{top:calc(100% - 5px);opacity:0}}
+  @keyframes m-flow{0%{transform:translateY(0);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(11px);opacity:0}}
   /* plate: document read by AI */
   .v-doc{display:flex;align-items:center;gap:18px}
   .v-doc .sheet{position:relative;width:96px;height:120px;border:1px solid rgb(var(--ink)/.5);background:rgb(var(--paper));padding:16px 12px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
   .v-doc .bar{display:block;height:4px;background:rgb(var(--ink)/.25)}
   .v-doc .w9{width:90%}.v-doc .w8{width:80%}.v-doc .w7{width:70%}.v-doc .w5{width:50%}
-  .v-doc .scan{position:absolute;inset-inline:0;top:0;height:2px;background:rgb(var(--seal));opacity:0}
+  .v-doc .scan{position:absolute;inset-inline:0;top:6%;height:88%;opacity:0;pointer-events:none}
+  .v-doc .scan::before{content:'';position:absolute;inset-inline:0;top:0;height:2px;background:rgb(var(--seal))}
   :is(.tile:hover,.tile:focus-within,#case-body) .v-doc .scan{animation:m-scan 1.6s cubic-bezier(.4,0,.2,1) infinite}
-  @keyframes m-scan{0%{top:6%;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:94%;opacity:0}}
+  @keyframes m-scan{0%{transform:translateY(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(100%);opacity:0}}
   .v-doc .chips{display:flex;flex-direction:column;gap:7px}
   .chip-x{font:11px "JetBrains Mono",monospace;border:1px solid rgb(var(--ink)/.35);border-radius:99px;padding:3px 10px;transition:border-color .3s,color .3s,transform .4s cubic-bezier(.2,.7,0,1)}
   :is(.tile:hover,.tile:focus-within,#case-body) .chip-x{border-color:rgb(var(--seal));color:rgb(var(--seal));transform:translateX(4px)}
