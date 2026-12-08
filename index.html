@@ -339,7 +339,7 @@
   html.cur.guide #cur-dot{opacity:0}
   #cur-say{position:fixed;left:0;top:0;z-index:101;pointer-events:none;opacity:0;transition:opacity .2s}
   #cur-say.show{opacity:1}
-  #cur-say .in{max-width:250px;padding:9px 13px;border:1px solid rgb(var(--ink));border-radius:14px;background:rgb(var(--paper));color:rgb(var(--ink));
+  #cur-say .in{max-width:300px;text-wrap:pretty;padding:9px 13px;border:1px solid rgb(var(--ink));border-radius:14px;background:rgb(var(--paper));color:rgb(var(--ink));
     font:13.5px/1.45 Inter,system-ui,sans-serif;box-shadow:0 12px 26px -16px rgba(10,10,10,.55);transform-origin:0 100%}
   #cur-say.show .in{animation:say-pop .32s cubic-bezier(.3,1.4,.5,1)}
   #cur-say.left .in{transform-origin:100% 100%}
@@ -1311,6 +1311,9 @@
       if(!out.length){ var d=t.querySelector('.tdesc'); if(d) out.push(d.textContent); }
       LINES.set(t, out.map(clip));
     });
+    // short, two-line facts per project (written from each project's own text on the page)
+    var SHORT={"project-1": ["Describe a feature and the AI agent drafts its sprints, tasks and estimates.", "The AI's plan is checked against JSON schemas before anything is saved.", "Burndown charts count finished subtasks, so progress never jumps."], "project-5": ["AI edits stream straight into your draft while you watch them happen.", "Its parser copes with half-finished XML chunks in the middle of a stream.", "Search finds posts by meaning, on MySQL or PostgreSQL alike."], "project-2": ["Clients and freelancers see every project update live, over SignalR.", "Uploaded files get random GUID names, so nobody can guess a link.", "Access checks run before the page renders, so nothing flashes on reload."], "project-3": ["A paid audit of an Express error package: 10 findings across 3 versions.", "Found a critical Zod bug that silently lost data, reported as issue #116.", "He built an Express 5 clinic booking API to put the package to the test."], "project-4": ["Turns free-text WhatsApp orders into structured ones with LangChain.", "A state machine tracks every order across everyone who handles it.", "Runs on a self-hosted WhatsApp gateway (WAHA), deployed on Railway."], "project-6": ["OpenAI reads each CV and gives the candidate a suitability score.", "Text is pulled out of PDF CVs automatically before they're scored.", "Files live in Cloudflare R2, so the app servers stay stateless."], "project-7": ["Clean Architecture and CQRS, with every request handled by MediatR.", "Rescheduling uses database savepoints, so a slot is never lost midway.", "Logging out really revokes the token, checked on every request."], "project-8": ["Screens and matches CVs automatically with Power Automate flows.", "Recruiters manage candidates in dashboards built with Power Apps.", "It removed UNRWA's manual first-round screening altogether."], "project-9": ["Layer 2 and 3 switching, with secure routing between the VLANs.", "Fortinet firewall policies set up and run for the whole network.", "Hypervisors provisioned to run several operating systems side by side."]};
+    LINES.forEach(function(v,t){ if(t.id&&SHORT[t.id]) LINES.set(t,SHORT[t.id]); });
     [['#masthead-book',['Opens his calendar. Pick any time that suits you.']],
      ['#btn-contact',['Opens his calendar. Pick any time that suits you.']],
      ['#btn-resume',['The full CV, as a PDF.']],
