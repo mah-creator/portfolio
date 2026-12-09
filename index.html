@@ -296,6 +296,32 @@
   #cmdk-btn kbd{font:10.5px "JetBrains Mono",monospace;letter-spacing:0;padding:2px 5px;border:1px solid rgb(var(--ink)/.3);border-radius:3px;opacity:.75}
   @media (min-width:1024px){#cmdk-btn{display:inline-flex}}
   /* quick-jump menu */
+  /* booking question: asked before the cal.com pop-up */
+  #ask{position:fixed;inset:0;z-index:85;display:flex;align-items:flex-start;justify-content:center;padding:14vh 16px 16px}
+  #ask[hidden]{display:none}
+  #ask-scrim{position:absolute;inset:0;background:rgba(10,10,10,.45)}
+  #ask-box{position:relative;width:min(480px,100%);background:#F3EFE7;color:#0A0A0A;border:1px solid #1F1F1F;border-radius:10px;box-shadow:0 30px 80px -30px rgba(10,10,10,.6);padding:24px 24px 20px;font:15px/1.5 Inter,system-ui,sans-serif}
+  #ask.show #ask-box{animation:cmdk-in .32s cubic-bezier(.2,.7,0,1)}
+  #ask.show #ask-scrim{animation:cmdk-fade .25s ease-out}
+  #ask h2{font:400 26px/1.15 Fraunces,Georgia,serif;letter-spacing:-.01em;margin:0 36px 16px 0}
+  #ask-x{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:6px;font-size:20px;line-height:1;color:#0A0A0A;opacity:.6}
+  #ask-x:hover{opacity:1;background:rgba(10,10,10,.06)}
+  .ask-opts{display:grid;gap:8px}
+  .ask-opts button{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:13px 16px;border:1px solid rgba(10,10,10,.25);border-radius:6px;background:transparent;font:inherit;color:inherit;transition:border-color .15s,background .15s}
+  .ask-opts button:hover,.ask-opts button:focus-visible{border-color:#0A0A0A;background:rgba(10,10,10,.04);outline:0}
+  .ask-opts button small{font-size:13px;opacity:.6}
+  #ask label{display:block;font-weight:500;margin-bottom:8px}
+  #ask textarea{display:block;width:100%;min-height:96px;resize:vertical;padding:12px 14px;border:1px solid rgba(10,10,10,.3);border-radius:6px;background:#FBF9F5;font:inherit;font-size:16px;color:inherit}
+  #ask textarea:focus{outline:2px solid #7A1F1F;outline-offset:1px;border-color:transparent}
+  .ask-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+  .ask-back{font-size:14px;opacity:.65;text-decoration:underline;text-underline-offset:3px}
+  .ask-back:hover{opacity:1}
+  .ask-go{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:2px;background:#0A0A0A;color:#F3EFE7;border-bottom:3px solid #7A1F1F;font:500 14.5px Inter,system-ui,sans-serif}
+  .ask-go:disabled{opacity:.35;cursor:not-allowed}
+  #ask-hint{font-size:13px;opacity:.6;margin-top:6px}
+  #ask-else p{margin:0 0 14px;opacity:.8}
+  #ask-else .ask-row{justify-content:flex-start}
+  #ask-else a.u2{font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
   #cmdk{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px 16px}
   #cmdk[hidden]{display:none}
   #cmdk-scrim{position:absolute;inset:0;background:rgba(10,10,10,.45)}
@@ -828,6 +854,32 @@
   <p>Before you go: a short call is the quickest way to talk about your project or role.</p>
   <div><a href="https://cal.com/mahmoud-tahrawi" target="_blank" rel="noopener noreferrer" data-src="exit">Book a call</a><button type="button" id="exit-close" aria-label="Dismiss">×</button></div>
 </div>
+<div id="ask" hidden>
+  <div id="ask-scrim"></div>
+  <div id="ask-box" role="dialog" aria-modal="true" aria-labelledby="ask-title">
+    <button type="button" id="ask-x" aria-label="Close">×</button>
+    <div id="ask-1">
+      <h2 id="ask-title">What's the call about?</h2>
+      <div class="ask-opts">
+        <button type="button" data-kind="project">A project you want built <small>Freelance or contract</small></button>
+        <button type="button" data-kind="role">A job opening <small>Full-time or part-time</small></button>
+        <button type="button" data-kind="else">Something else</button>
+      </div>
+    </div>
+    <form id="ask-2" hidden>
+      <label for="ask-text" id="ask-label">What do you want to build?</label>
+      <textarea id="ask-text" maxlength="600" required></textarea>
+      <p id="ask-hint">A sentence or two is enough. It goes into the booking, so the call starts in the right place.</p>
+      <div class="ask-row"><button type="button" class="ask-back">Back</button><button type="submit" class="ask-go" disabled>Pick a time</button></div>
+    </form>
+    <div id="ask-else" hidden>
+      <h2>A message works better</h2>
+      <p>For questions, ideas or anything that isn't a project or a role, send me a message and I'll reply.</p>
+      <div class="ask-row"><a class="ask-go" href="mailto:info@mahmoud-tahrawi.dev">Email me</a><a class="u2" href="https://linkedin.com/in/mahmoud-tahrawi" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+      <div class="ask-row"><button type="button" class="ask-back">Back</button></div>
+    </div>
+  </div>
+</div>
 <div id="cmdk" hidden>
   <div id="cmdk-scrim"></div>
   <div id="cmdk-box" role="dialog" aria-modal="true" aria-label="Quick jump">
@@ -877,11 +929,47 @@
     var startCal=function(){ try{ Cal('init',{origin:'https://cal.com'}); Cal('on',{action:'bookingSuccessfulV2',callback:function(){track('Call booked');}}); }catch(err){} };
     if('requestIdleCallback' in window) requestIdleCallback(startCal,{timeout:3000}); else setTimeout(startCal,2000);
   }
+  // every "Book a call" first asks what the call is about; the answer is passed into the booking notes
+  var ask=document.getElementById('ask'), askSrc='link', askKind='', askBack=null,
+      ask1=document.getElementById('ask-1'), ask2=document.getElementById('ask-2'), askElse=document.getElementById('ask-else'),
+      askText=document.getElementById('ask-text'), askGo=ask2.querySelector('.ask-go'), MIN=20;
+  var ASKQ={project:['What do you want to build?','e.g. A booking API for my clinic, with WhatsApp reminders'],
+            role:['What is the role?','e.g. Backend engineer (Laravel), remote, starting in March']};
+  function askStep(el){ [ask1,ask2,askElse].forEach(function(x){x.hidden=(x!==el);}); var f=el.querySelector('textarea,button:not(.ask-back),a'); if(f) f.focus(); }
   function bookCall(source){
+    askSrc=source||'link'; track('Booking question shown',{source:askSrc});
+    askBack=document.activeElement; askText.value=''; askGo.disabled=true;
+    ask.hidden=false; ask.classList.remove('show'); ask.offsetWidth; ask.classList.add('show');
+    askStep(ask1);
+  }
+  function closeAsk(){ if(ask.hidden) return; ask.hidden=true; if(askBack&&askBack.focus) try{askBack.focus();}catch(err){} }
+  ask1.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-kind]'); if(!b) return;
+    askKind=b.dataset.kind; track('Booking reason',{reason:askKind,source:askSrc});
+    if(askKind==='else'){ askStep(askElse); return; }
+    document.getElementById('ask-label').textContent=ASKQ[askKind][0]; askText.placeholder=ASKQ[askKind][1];
+    askStep(ask2);
+  });
+  askText.addEventListener('input',function(){ askGo.disabled=askText.value.replace(/\s+/g,' ').trim().length<MIN; });
+  ask2.addEventListener('submit',function(e){
+    e.preventDefault(); var t=askText.value.replace(/\s+/g,' ').trim(); if(t.length<MIN) return;
+    var notes=(askKind==='role'?'Job opening: ':'Project: ')+t;
+    closeAsk(); openCal(askSrc,notes);
+  });
+  ask.querySelectorAll('.ask-back').forEach(function(b){ b.addEventListener('click',function(){ askStep(ask1); }); });
+  document.getElementById('ask-x').addEventListener('click',closeAsk);
+  document.getElementById('ask-scrim').addEventListener('click',closeAsk);
+  ask.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ e.stopPropagation(); closeAsk(); return; }
+    if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&!ask2.hidden){ e.preventDefault(); ask2.requestSubmit(); return; }
+    if(e.key==='Tab'){ var f=[].filter.call(ask.querySelectorAll('button,a,textarea'),function(x){return x.offsetParent!==null&&!x.disabled;}); if(!f.length) return;
+      var i=f.indexOf(document.activeElement); if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();} else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();} }
+  });
+  function openCal(source,notes){
     track('Book a call',{source:source||'link'});
     try{ sessionStorage.setItem('booked-click','1'); }catch(err){}
-    if(calLoaded&&window.Cal){ try{ Cal('modal',{calLink:'mahmoud-tahrawi',config:{layout:'month_view'}}); return; }catch(err){} }
-    var l=document.createElement('a'); l.href=CAL; l.target='_blank'; l.rel='noopener noreferrer'; l.dataset.direct='1'; document.body.appendChild(l); l.click(); l.remove();
+    if(calLoaded&&window.Cal){ try{ Cal('modal',{calLink:'mahmoud-tahrawi',config:{layout:'month_view',notes:notes}}); return; }catch(err){} }
+    var l=document.createElement('a'); l.href=CAL+'?notes='+encodeURIComponent(notes); l.target='_blank'; l.rel='noopener noreferrer'; l.dataset.direct='1'; document.body.appendChild(l); l.click(); l.remove();
   }
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="https://cal.com/mahmoud-tahrawi"]');
